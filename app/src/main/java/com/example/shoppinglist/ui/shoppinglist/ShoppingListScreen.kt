@@ -460,18 +460,21 @@ private fun ShoppingItemCard(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-                QuantityStepper(
-                    quantity = item.quantity,
-                    onChange = onQuantityChange,
-                )
-            }
-            if (showPrices && item.estimatedPrice > 0.0) {
-                Text(
-                    text = item.lineTotal.formatLei(),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
+                // Prețul liniei stă pe același rând cu cantitatea, ca titlul să aibă loc pe lățime.
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    QuantityStepper(
+                        quantity = item.quantity,
+                        onChange = onQuantityChange,
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    if (showPrices && item.estimatedPrice > 0.0) {
+                        Text(
+                            text = item.lineTotal.formatLei(),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
             }
             TextButton(
                 onClick = onScan,

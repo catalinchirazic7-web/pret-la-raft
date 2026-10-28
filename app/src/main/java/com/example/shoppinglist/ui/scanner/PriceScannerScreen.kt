@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
@@ -61,6 +62,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -102,6 +106,15 @@ import kotlinx.coroutines.delay
 private const val TAG = "PriceScannerScreen"
 private const val SAVED_FLASH_MS = 1_200L
 
+/** Nivelurile de zoom oferite pentru citirea prețului de la distanță. */
+private val ZOOM_PRESETS = listOf(1f, 2f, 5f)
+
+/** Marginea de sus a cadrului, ca fracțiune din înălțimea ecranului (sub butoanele de zoom). */
+private const val FRAME_TOP_MARGIN = 0.13f
+
+/** Denumirea salvată când utilizatorul nu scrie una în card. */
+private const val DEFAULT_PRODUCT_TITLE = "Produs fără denumire"
+
 @Composable
 fun PriceScannerScreen(
     viewModel: PriceScannerViewModel,
@@ -122,6 +135,8 @@ fun PriceScannerScreen(
     val lastScan by viewModel.lastScan.collectAsState()
     val haptic = LocalHapticFeedback.current
     var showSavedFlash by remember { mutableStateOf(false) }
+    /** Înălțimea panourilor de jos (în pixeli); cadrul de scanare se așază deasupra lor. */
+    var bottomPanelPx by remember { mutableIntStateOf(0) }
 
     // Confirmarea unui produs: vibrație scurtă și mesajul „Adăugat în coș” pentru câteva clipe.
     LaunchedEffect(sessionCount) {
@@ -145,13 +160,15 @@ fun PriceScannerScreen(
 
     var camera by remember { mutableStateOf<Camera?>(null) }
     var cameraError by remember { mutableStateOf<String?>(null) }
-    var torchOn by rememberSaveable { mutableStateOf(false) }
-    val hasFlash = camera?.cameraInfo?.hasFlashUnit() == true
+    var zoomRatio by rememberSaveable { mutableFloatStateOf(1f) }
 
-    LaunchedEffect(camera, torchOn) {
-        camera?.let { bound ->
-            if (bound.cameraInfo.hasFlashUnit()) bound.cameraControl.enableTorch(torchOn)
-        }
+    // Zoomul cerut se încadrează în intervalul pe care îl suportă camera (de obicei 1x – maxim).
+    LaunchedEffect(camera, zoomRatio) {
+        val bound = camera ?: return@LaunchedEffect
+        val range = bound.cameraInfo.zoomState.value
+        val minRatio = range?.minZoomRatio ?: 1f
+        val maxRatio = range?.maxZoomRatio ?: zoomRatio
+        bound.cameraControl.setZoomRatio(zoomRatio.coerceIn(minRatio, maxRatio))
     }
 
     BackHandler(onBack = onClose)
@@ -170,7 +187,7 @@ fun PriceScannerScreen(
                     cameraError = message
                 },
             )
-            ScannerOverlay(modifier = Modifier.fillMaxSize())
+            ScannerOverlay(modifier = Modifier.fillMaxSize(), bottomInsetPx = bottomPanelPx.toFloat())
         } else {
             PermissionRequest(
                 modifier = Modifier.align(Alignment.Center),
@@ -188,16 +205,29 @@ fun PriceScannerScreen(
             Text("Înapoi", color = Color.White)
         }
 
-        Column(modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
+        if (camera != null) {
+            ZoomChips(
+                selected = zoomRatio,
+                onSelect = { zoomRatio = it },
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .windowInsetsPadding(WindowInsets.statusBars)
+                    .padding(8.dp),
+            )
+        }
+
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .onSizeChanged { bottomPanelPx = it.height },
+        ) {
             ScannerPanel(
                 item = item,
                 catalogPrice = catalogPrice,
                 detected = detected,
                 cameraError = cameraError,
                 saveError = saveError,
-                hasFlash = hasFlash,
-                torchOn = torchOn,
-                onToggleTorch = { torchOn = !torchOn },
                 onOpenCard = viewModel::openCard,
                 onConfirmDetected = { viewModel.confirmDetected(onDone = onClose) },
             )
@@ -249,6 +279,34 @@ fun PriceScannerScreen(
                     )
                 }
             }
+        }
+    }
+}
+
+/** Butoanele de zoom pentru camera: 1x, 2x, 5x. Apar doar după ce camera a pornit. */
+@Composable
+private fun ZoomChips(
+    selected: Float,
+    onSelect: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(24.dp))
+            .padding(4.dp),
+    ) {
+        ZOOM_PRESETS.forEach { preset ->
+            val isSelected = selected == preset
+            Text(
+                text = "${preset.toInt()}x",
+                color = if (isSelected) Color.Black else Color.White,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(if (isSelected) Color.White else Color.Transparent)
+                    .clickable { onSelect(preset) }
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
         }
     }
 }
@@ -314,14 +372,17 @@ private fun CameraPreview(
 }
 
 @Composable
-private fun ScannerOverlay(modifier: Modifier) {
+private fun ScannerOverlay(modifier: Modifier, bottomInsetPx: Float) {
     Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         drawRect(Color.Black.copy(alpha = 0.55f))
         val frameWidth = size.width * 0.8f
         val frameHeight = size.height * 0.22f
+        // Cadrul stă în zona liberă de deasupra panourilor de jos, centrat în ea,
+        // și sub butoanele de zoom din colțul de sus.
+        val freeHeight = (size.height - bottomInsetPx).coerceAtLeast(frameHeight)
         val topLeft = Offset(
             x = (size.width - frameWidth) / 2f,
-            y = (size.height - frameHeight) / 2f - size.height * 0.08f,
+            y = ((freeHeight - frameHeight) / 2f).coerceAtLeast(size.height * FRAME_TOP_MARGIN),
         )
         val frameSize = Size(frameWidth, frameHeight)
         val corner = CornerRadius(24.dp.toPx())
@@ -370,9 +431,6 @@ private fun ScannerPanel(
     detected: StablePrice?,
     cameraError: String?,
     saveError: String?,
-    hasFlash: Boolean,
-    torchOn: Boolean,
-    onToggleTorch: () -> Unit,
     onOpenCard: () -> Unit,
     onConfirmDetected: () -> Unit,
 ) {
@@ -435,27 +493,26 @@ private fun ScannerPanel(
                 Text(text = message, color = MaterialTheme.colorScheme.error)
             }
 
+            // Butoanele împart lățimea disponibilă, ca să nu împingă panoul peste camera.
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(
                     onClick = onOpenCard,
-                    modifier = Modifier.semantics { contentDescription = "Introducere manuală preț" },
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { contentDescription = "Introducere manuală preț" },
                 ) {
-                    Text("✏️ Introdu manual")
+                    Text("✏️ Manual", maxLines = 1)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
                     onClick = onConfirmDetected,
                     enabled = canConfirmDetected,
                     colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen),
-                    modifier = Modifier.semantics { contentDescription = "Sunt de acord cu prețul" },
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { contentDescription = "Sunt de acord cu prețul" },
                 ) {
-                    Text("OK")
-                }
-                if (hasFlash) {
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TextButton(onClick = onToggleTorch) {
-                        Text(if (torchOn) "Lanternă: oprește" else "Lanternă: pornește")
-                    }
+                    Text("OK", maxLines = 1)
                 }
             }
         }
@@ -480,7 +537,6 @@ private fun ConfirmationCard(
     var quantityText by rememberSaveable { mutableStateOf("1") }
     val price = parseManualPrice(priceText)
     val quantity = parseQuantity(quantityText)
-    val titleValid = title.isNotBlank()
     val keyboard = LocalSoftwareKeyboardController.current
 
     Surface(
@@ -502,7 +558,6 @@ private fun ConfirmationCard(
                 onValueChange = { title = it },
                 label = { Text("Denumire produs") },
                 singleLine = true,
-                isError = !titleValid,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
@@ -567,17 +622,23 @@ private fun ConfirmationCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onRescan, modifier = Modifier.weight(1f)) {
-                    Text("Rescanează")
+                OutlinedButton(
+                    onClick = onRescan,
+                    modifier = Modifier.weight(1f),
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                ) {
+                    Text("Rescanează", maxLines = 1)
                 }
                 Button(
                     onClick = {
-                        if (price != null && quantity != null) onConfirm(title.trim(), price, quantity)
+                        if (price != null && quantity != null) {
+                            onConfirm(title.trim().ifEmpty { DEFAULT_PRODUCT_TITLE }, price, quantity)
+                        }
                     },
-                    enabled = titleValid && price != null && quantity != null,
+                    enabled = price != null && quantity != null,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("Adaugă în coș")
+                    Text("Adaugă", maxLines = 1)
                 }
             }
         }
