@@ -1,10 +1,16 @@
 package com.example.shoppinglist.data
 
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class ShoppingRepository(
     private val catalogDao: CatalogDao,
     private val shoppingDao: ShoppingDao,
+    private val priceObservationDao: PriceObservationDao,
 ) {
 
     fun observeShoppingItems(): Flow<List<ShoppingItem>> = shoppingDao.observeItems()
@@ -12,8 +18,33 @@ class ShoppingRepository(
     fun searchCatalog(query: String): Flow<List<CatalogProduct>> =
         catalogDao.searchProducts(escapeLike(query.trim()), SUGGESTION_LIMIT)
 
-    fun observeActiveProducts(nowMillis: Long): Flow<List<CatalogProduct>> =
-        catalogDao.observeActive(nowMillis)
+    /**
+     * Ofertele valabile „acum”. Momentul se reactualizează periodic, astfel încât o ofertă
+     * care expiră cât timp aplicația e deschisă dispare fără să fie nevoie de repornire.
+     */
+    fun observeActiveProducts(): Flow<List<CatalogProduct>> =
+        flow {
+            while (true) {
+                emit(System.currentTimeMillis())
+                delay(CLOCK_TICK_MS)
+            }
+        }.flatMapLatest { now -> catalogDao.observeActive(now) }
+
+    /** Înregistrează un preț scanat, ca să poată fi comparat la scanările următoare. */
+    suspend fun recordScan(store: TargetStore, title: String, price: Double) {
+        priceObservationDao.insert(
+            PriceObservation(
+                titleKey = priceTitleKey(title),
+                targetStore = store,
+                price = price,
+                scannedAt = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    /** Ultima scanare a unui produs în magazinul dat, sau null dacă nu a fost scanat niciodată. */
+    suspend fun lastScanFor(store: TargetStore, title: String): PriceObservation? =
+        priceObservationDao.latest(priceTitleKey(title), store)
 
     suspend fun addItem(item: ShoppingItem): Long = shoppingDao.insert(item)
 
@@ -27,8 +58,13 @@ class ShoppingRepository(
 
     fun observeShoppingItem(id: Long): Flow<ShoppingItem?> = shoppingDao.observeItem(id)
 
-    suspend fun updateEstimatedPrice(id: Long, price: Double) {
-        shoppingDao.setEstimatedPrice(id, price)
+    suspend fun setQuantity(id: Long, quantity: Int) {
+        shoppingDao.setQuantity(id, quantity)
+    }
+
+    /** Reinserează un articol șters (anularea ștergerii), cu același id. */
+    suspend fun restoreItem(item: ShoppingItem) {
+        shoppingDao.insert(item)
     }
 
     suspend fun catalogPriceFor(catalogProductId: Long): Double? = catalogDao.getPrice(catalogProductId)
@@ -38,15 +74,21 @@ class ShoppingRepository(
     fun observeRecentCart(store: TargetStore, limit: Int): Flow<List<ShoppingItem>> =
         shoppingDao.observeRecentCart(store, limit)
 
-    /** Adaugă direct în coș un produs scanat de pe raft. */
-    suspend fun addToCart(store: TargetStore, title: String, price: Double): Long =
+    /** Adaugă direct în coș un produs scanat de pe raft, în cantitatea dată. */
+    suspend fun addToCart(store: TargetStore, title: String, price: Double, quantity: Int): Long =
         shoppingDao.insert(
-            ShoppingItem(title = title, targetStore = store, estimatedPrice = price, isBought = true),
+            ShoppingItem(
+                title = title,
+                targetStore = store,
+                estimatedPrice = price,
+                quantity = quantity,
+                isBought = true,
+            ),
         )
 
-    /** Marchează în coș un articol existent, cu denumirea și prețul confirmate. */
-    suspend fun markInCart(id: Long, title: String, price: Double) {
-        shoppingDao.updateCartItem(id, title, price)
+    /** Marchează în coș un articol existent, cu denumirea, prețul unitar și cantitatea confirmate. */
+    suspend fun markInCart(id: Long, title: String, price: Double, quantity: Int) {
+        shoppingDao.updateCartItem(id, title, price, quantity)
     }
 
     private fun escapeLike(value: String): String =
@@ -57,5 +99,6 @@ class ShoppingRepository(
 
     private companion object {
         const val SUGGESTION_LIMIT = 8
+        const val CLOCK_TICK_MS = 60 * 60 * 1000L
     }
 }

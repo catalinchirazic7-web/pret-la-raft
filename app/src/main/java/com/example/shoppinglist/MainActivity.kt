@@ -19,8 +19,8 @@ class MainActivity : ComponentActivity() {
     private val mainViewModel: MainViewModel by viewModels { MainViewModel.factory(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Splash-ul de sistem nu este ținut; brandingul Compose preia imediat după el.
-        installSplashScreen().setKeepOnScreenCondition { false }
+        // Splash-ul de sistem este cel implicit; brandingul Compose preia imediat după el.
+        installSplashScreen()
         setTheme(R.style.Theme_ShoppingList)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

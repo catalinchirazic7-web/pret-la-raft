@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.stateIn
 /** Produsele valabile din cataloage, filtrate după magazin și după categorie. */
 class CatalogViewModel(
     repository: ShoppingRepository,
-    nowMillis: Long,
 ) : ViewModel() {
 
     private val selectedCategory = MutableStateFlow(CatalogCategory.ALL)
@@ -30,7 +29,7 @@ class CatalogViewModel(
     val storeFilter: StateFlow<StoreFilter> = selectedStoreFilter.asStateFlow()
 
     val products: StateFlow<List<CatalogProduct>> = combine(
-        repository.observeActiveProducts(nowMillis),
+        repository.observeActiveProducts(),
         selectedCategory,
         selectedStoreFilter,
     ) { all, categoryFilter, storeFilter ->
@@ -60,8 +59,11 @@ class CatalogViewModel(
             initializer {
                 val database = AppDatabase.getInstance(context.applicationContext)
                 CatalogViewModel(
-                    repository = ShoppingRepository(database.catalogDao(), database.shoppingDao()),
-                    nowMillis = System.currentTimeMillis(),
+                    repository = ShoppingRepository(
+                        database.catalogDao(),
+                        database.shoppingDao(),
+                        database.priceObservationDao(),
+                    ),
                 )
             }
         }

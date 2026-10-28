@@ -11,6 +11,9 @@ private val DAY_MONTH_YEAR = DateTimeFormatter.ofPattern(
     Locale.Builder().setLanguage("ro").setRegion("RO").build(),
 )
 
-/** Data de valabilitate (milisecunde epoch) în format românesc, ex. "01.11.2026". */
-fun Long.formatValidUntil(): String =
+/** O dată (milisecunde epoch) în format românesc, ex. "12.10.2026". */
+fun Long.formatDate(): String =
     Instant.ofEpochMilli(this).atZone(BUCHAREST).toLocalDate().format(DAY_MONTH_YEAR)
+
+/** Data de valabilitate a unei oferte, în format românesc, ex. "01.11.2026". */
+fun Long.formatValidUntil(): String = formatDate()

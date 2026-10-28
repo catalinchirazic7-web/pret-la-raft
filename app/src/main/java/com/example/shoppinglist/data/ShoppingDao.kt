@@ -29,11 +29,11 @@ interface ShoppingDao {
     @Query("SELECT * FROM shopping_items WHERE id = :id")
     fun observeItem(id: Long): Flow<ShoppingItem?>
 
-    @Query("UPDATE shopping_items SET estimatedPrice = :price WHERE id = :id")
-    suspend fun setEstimatedPrice(id: Long, price: Double): Int
+    @Query("UPDATE shopping_items SET quantity = :quantity WHERE id = :id")
+    suspend fun setQuantity(id: Long, quantity: Int): Int
 
-    /** Totalul articolelor din coș (bifate) pentru magazinul dat. */
-    @Query("SELECT COALESCE(SUM(estimatedPrice), 0.0) FROM shopping_items WHERE isBought = 1 AND targetStore = :store")
+    /** Totalul articolelor din coș (bifate) pentru magazinul dat, cu cantitățile luate în calcul. */
+    @Query("SELECT COALESCE(SUM(estimatedPrice * quantity), 0.0) FROM shopping_items WHERE isBought = 1 AND targetStore = :store")
     fun observeCartTotal(store: TargetStore): Flow<Double>
 
     /** Ultimele articole adăugate în coș pentru magazinul dat. */
@@ -48,6 +48,6 @@ interface ShoppingDao {
     fun observeRecentCart(store: TargetStore, limit: Int): Flow<List<ShoppingItem>>
 
     /** Marchează un articol existent ca fiind în coș, cu denumirea și prețul confirmate. */
-    @Query("UPDATE shopping_items SET title = :title, estimatedPrice = :price, isBought = 1 WHERE id = :id")
-    suspend fun updateCartItem(id: Long, title: String, price: Double): Int
+    @Query("UPDATE shopping_items SET title = :title, estimatedPrice = :price, quantity = :quantity, isBought = 1 WHERE id = :id")
+    suspend fun updateCartItem(id: Long, title: String, price: Double, quantity: Int): Int
 }

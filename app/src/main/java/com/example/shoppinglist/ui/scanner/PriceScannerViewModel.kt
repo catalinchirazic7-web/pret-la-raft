@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.shoppinglist.data.AppDatabase
 import com.example.shoppinglist.data.CatalogProduct
+import com.example.shoppinglist.data.PriceObservation
 import com.example.shoppinglist.data.ShoppingItem
 import com.example.shoppinglist.data.ShoppingRepository
 import com.example.shoppinglist.data.TargetStore
@@ -85,11 +86,13 @@ class PriceScannerViewModel(
         .flatMapLatest { repository.observeRecentCart(it, RECENT_CART_LIMIT) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
 
-    private val createdAt = System.currentTimeMillis()
+    private val _lastScan = MutableStateFlow<PriceObservation?>(null)
+    /** Ultima scanare a produsului curent în magazinul activ, ca să se vadă evoluția prețului. */
+    val lastScan: StateFlow<PriceObservation?> = _lastScan.asStateFlow()
 
     /** Produsele valabile din revistă pentru magazinul activ. */
     private val activeCatalog: Flow<List<CatalogProduct>> = _store.flatMapLatest { store ->
-        repository.observeActiveProducts(createdAt).map { products ->
+        repository.observeActiveProducts().map { products ->
             products.filter { it.storeName.toTargetStore() == store }
         }
     }
@@ -127,6 +130,10 @@ class PriceScannerViewModel(
     fun openCard() {
         _cardId.value = _cardId.value + 1
         _cardOpen.value = true
+        val title = _detected.value?.title
+        viewModelScope.launch {
+            _lastScan.value = title?.let { repository.lastScanFor(_store.value, it) }
+        }
     }
 
     /** Închide cardul fără salvare și reia scanarea. */
@@ -134,6 +141,7 @@ class PriceScannerViewModel(
         stabilizer.disarm()
         _detected.value = null
         _cardOpen.value = false
+        _lastScan.value = null
     }
 
     fun selectStore(store: TargetStore) {
@@ -141,25 +149,27 @@ class PriceScannerViewModel(
     }
 
     /**
-     * Confirmă produsul: îl salvează în coș cu denumirea și prețul din card.
+     * Confirmă produsul: îl salvează în coș cu denumirea, prețul unitar și cantitatea din card.
      * În modul articol (itemId != null) se apelează [onDone] și ecranul se închide;
      * în scanare liberă se resetează vizorul pentru următorul produs.
      */
-    fun confirm(title: String, price: Double, onDone: () -> Unit) {
+    fun confirm(title: String, price: Double, quantity: Int, onDone: () -> Unit) {
         val id = itemId
         val target = _store.value
         viewModelScope.launch {
             try {
                 if (id != null) {
-                    repository.markInCart(id, title, price)
+                    repository.markInCart(id, title, price, quantity)
                 } else {
-                    repository.addToCart(target, title, price)
+                    repository.addToCart(target, title, price, quantity)
                 }
+                recordScanSafely(target, title, price)
                 _saveError.value = null
                 _sessionCount.value = _sessionCount.value + 1
                 stabilizer.disarm()
                 _detected.value = null
                 _cardOpen.value = false
+                _lastScan.value = null
                 if (id != null) onDone()
             } catch (e: CancellationException) {
                 throw e
@@ -167,6 +177,30 @@ class PriceScannerViewModel(
                 Log.e(TAG, "Salvarea în coș a eșuat", e)
                 _saveError.value = "Produsul nu a putut fi salvat. Încearcă din nou."
             }
+        }
+    }
+
+    /**
+     * Confirmă direct prețul și denumirea detectate, exact cum apar pe etichetă (cantitate 1),
+     * fără să mai deschidă cardul de confirmare. Nu face nimic dacă nu există o denumire.
+     */
+    fun confirmDetected(onDone: () -> Unit) {
+        val stable = _detected.value ?: return
+        val title = stable.title?.trim()?.takeIf { it.isNotEmpty() } ?: return
+        confirm(title, stable.price, quantity = 1, onDone = onDone)
+    }
+
+    /**
+     * Istoricul prețurilor e doar un bonus: dacă nu se poate scrie, produsul rămâne salvat în coș
+     * și nu se afișează eroare.
+     */
+    private suspend fun recordScanSafely(store: TargetStore, title: String, price: Double) {
+        try {
+            repository.recordScan(store, title, price)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "Prețul nu a putut fi înregistrat în istoric", e)
         }
     }
 
@@ -181,7 +215,11 @@ class PriceScannerViewModel(
                     val database = AppDatabase.getInstance(context.applicationContext)
                     PriceScannerViewModel(
                         itemId = itemId,
-                        repository = ShoppingRepository(database.catalogDao(), database.shoppingDao()),
+                        repository = ShoppingRepository(
+                            database.catalogDao(),
+                            database.shoppingDao(),
+                            database.priceObservationDao(),
+                        ),
                         initialStore = initialStore,
                     )
                 }

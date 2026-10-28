@@ -25,6 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +36,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.data.CatalogProduct
 import com.example.shoppinglist.ui.common.CardShape
+import com.example.shoppinglist.ui.common.MIN_QUANTITY
+import com.example.shoppinglist.ui.common.QuantityPresetRow
 import com.example.shoppinglist.ui.common.badgeColor
 import com.example.shoppinglist.ui.common.formatLei
 import com.example.shoppinglist.ui.common.formatValidUntil
@@ -42,7 +47,7 @@ import com.example.shoppinglist.ui.shoppinglist.StoreFilter
 @Composable
 fun CatalogScreen(
     viewModel: CatalogViewModel,
-    onAddToList: (CatalogProduct) -> Unit,
+    onAddToList: (CatalogProduct, Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val products by viewModel.products.collectAsState()
@@ -95,7 +100,7 @@ fun CatalogScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 items(items = products, key = { it.id }) { product ->
-                    ProductCard(product = product, onAddToList = { onAddToList(product) })
+                    ProductCard(product = product, onAddToList = { quantity -> onAddToList(product, quantity) })
                 }
             }
         }
@@ -105,8 +110,10 @@ fun CatalogScreen(
 @Composable
 private fun ProductCard(
     product: CatalogProduct,
-    onAddToList: () -> Unit,
+    onAddToList: (Int) -> Unit,
 ) {
+    var quantity by rememberSaveable(product.id) { mutableIntStateOf(MIN_QUANTITY) }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = CardShape,
@@ -140,8 +147,10 @@ private fun ProductCard(
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
-            Button(onClick = onAddToList, modifier = Modifier.fillMaxWidth()) {
-                Text("+ Adaugă în lista mea")
+            QuantityPresetRow(selected = quantity, onSelect = { quantity = it })
+            Spacer(modifier = Modifier.height(8.dp))
+            Button(onClick = { onAddToList(quantity) }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (quantity > MIN_QUANTITY) "+ Adaugă $quantity buc. în listă" else "+ Adaugă în lista mea")
             }
         }
     }

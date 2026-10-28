@@ -8,6 +8,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import android.content.Context
+import android.content.Intent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FabPosition
@@ -42,10 +48,12 @@ import com.example.shoppinglist.ui.catalog.CatalogViewModel
 import com.example.shoppinglist.ui.common.AppBackground
 import com.example.shoppinglist.ui.scanner.PriceScannerScreen
 import com.example.shoppinglist.ui.scanner.PriceScannerViewModel
+import com.example.shoppinglist.ui.shoppinglist.BudgetDialog
 import com.example.shoppinglist.ui.shoppinglist.ShoppingListContent
 import com.example.shoppinglist.ui.shoppinglist.StoreFilter
 import com.example.shoppinglist.ui.shoppinglist.ShoppingListViewModel
 import com.example.shoppinglist.ui.shoppinglist.ShoppingTotalBar
+import com.example.shoppinglist.ui.shoppinglist.buildShareText
 import kotlinx.coroutines.launch
 
 private const val TAB_LIST = 0
@@ -111,8 +119,24 @@ private fun MainScaffold(
     )
     val uiState by shoppingViewModel.uiState.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(TAB_LIST) }
+    var showBudgetDialog by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val activityContext = LocalContext.current
+
+    // Ștergerile din listă se anunță cu „Anulează”; anularea reinserează articolul.
+    LaunchedEffect(shoppingViewModel) {
+        shoppingViewModel.removedItems.collect { item ->
+            val result = snackbarHostState.showSnackbar(
+                message = "Șters: ${item.title}",
+                actionLabel = "Anulează",
+                duration = SnackbarDuration.Short,
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+                shoppingViewModel.undoDelete(item)
+            }
+        }
+    }
 
     Scaffold(
         containerColor = AppBackground,
@@ -132,6 +156,13 @@ private fun MainScaffold(
                         )
                     }
                 },
+                actions = {
+                    if (tab == TAB_LIST && uiState.items.isNotEmpty()) {
+                        TextButton(onClick = { shareList(activityContext, uiState.items) }) {
+                            Text("Trimite")
+                        }
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = AppBackground),
             )
         },
@@ -141,6 +172,10 @@ private fun MainScaffold(
                     ShoppingTotalBar(
                         total = uiState.estimatedTotal,
                         boughtTotal = uiState.boughtTotal,
+                        budget = uiState.budget,
+                        budgetExceeded = uiState.budgetExceeded,
+                        allBought = uiState.allBought,
+                        onEditBudget = { showBudgetDialog = true },
                     )
                 }
                 NavigationBar {
@@ -178,14 +213,35 @@ private fun MainScaffold(
             )
             else -> CatalogScreen(
                 viewModel = catalogViewModel,
-                onAddToList = { product ->
-                    shoppingViewModel.addProductToList(product)
+                onAddToList = { product, quantity ->
+                    shoppingViewModel.addProductToList(product, quantity)
+                    val quantityLabel = if (quantity > 1) " ×$quantity" else ""
                     scope.launch {
-                        snackbarHostState.showSnackbar("Adăugat în listă: ${product.title}")
+                        snackbarHostState.showSnackbar("Adăugat în listă: ${product.title}$quantityLabel")
                     }
                 },
                 modifier = Modifier.padding(padding),
             )
         }
     }
+
+    if (showBudgetDialog) {
+        BudgetDialog(
+            current = uiState.budget,
+            onSave = { value ->
+                shoppingViewModel.setBudget(value)
+                showBudgetDialog = false
+            },
+            onDismiss = { showBudgetDialog = false },
+        )
+    }
+}
+
+/** Trimite textul listei prin aplicațiile de pe telefon (WhatsApp, SMS, e-mail etc.). */
+private fun shareList(context: Context, items: List<ShoppingItem>) {
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, buildShareText(items))
+    }
+    context.startActivity(Intent.createChooser(intent, "Trimite lista"))
 }

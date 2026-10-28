@@ -53,4 +53,21 @@ class StoreFilterTest {
         val allBought = items.map { it.copy(isBought = true) }
         assertEquals(6.49 + 5.29 + 2.00 + 3.99, estimatedTotalFor(allBought, StoreFilter.ALL), 0.001)
     }
+
+    @Test
+    fun totalsMultiplyUnitPriceByQuantity() {
+        val bax = listOf(
+            ShoppingItem(id = 1, title = "Apă", targetStore = TargetStore.LIDL, estimatedPrice = 1.50, quantity = 6),
+            ShoppingItem(
+                id = 2,
+                title = "Suc",
+                targetStore = TargetStore.LIDL,
+                estimatedPrice = 2.00,
+                quantity = 12,
+                isBought = true,
+            ),
+        )
+        assertEquals(9.00 + 24.00, estimatedTotalFor(bax, StoreFilter.LIDL), 0.001)
+        assertEquals(24.00, boughtTotalFor(bax, StoreFilter.LIDL), 0.001)
+    }
 }

@@ -8,6 +8,9 @@ data class StablePrice(val price: Double, val title: String?)
  *  - un preț devine stabil după [minVotes] apariții în ultimele [window] cadre;
  *  - după o confirmare, auto-deschiderea se rearmează abia după [rearmAfterEmptyFrames]
  *    cadre consecutive fără preț, ca aceeași etichetă să nu redeschidă cardul imediat.
+ *
+ * Metodele sunt sincronizate: [add] rulează pe thread-ul de analiză al camerei, iar
+ * [disarm] pe thread-ul principal, la confirmare sau la rescanare.
  */
 class DetectionStabilizer(
     private val window: Int = 6,
@@ -20,8 +23,10 @@ class DetectionStabilizer(
     private var armed = true
 
     /** Dacă un preț stabil poate deschide automat cardul de confirmare. */
-    val isArmed: Boolean get() = armed
+    val isArmed: Boolean
+        @Synchronized get() = armed
 
+    @Synchronized
     fun add(result: ScanResult): StablePrice? {
         emptyStreak = if (result.price == null) emptyStreak + 1 else 0
         if (emptyStreak >= rearmAfterEmptyFrames) armed = true
@@ -48,6 +53,7 @@ class DetectionStabilizer(
     }
 
     /** Apelat după o confirmare sau o renunțare: golește istoricul și dezarmează auto-deschiderea. */
+    @Synchronized
     fun disarm() {
         armed = false
         emptyStreak = 0

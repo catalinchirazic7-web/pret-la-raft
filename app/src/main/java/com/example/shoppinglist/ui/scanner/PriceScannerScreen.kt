@@ -13,6 +13,10 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,12 +32,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -65,24 +71,36 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.shoppinglist.data.CatalogProduct
+import com.example.shoppinglist.data.PriceObservation
 import com.example.shoppinglist.data.ShoppingItem
 import com.example.shoppinglist.data.TargetStore
+import com.example.shoppinglist.data.lineTotal
 import com.example.shoppinglist.ocr.PriceTagAnalyzer
 import com.example.shoppinglist.ocr.ScanResult
 import com.example.shoppinglist.ocr.StablePrice
+import com.example.shoppinglist.ui.common.QuantityPresetRow
+import com.example.shoppinglist.ui.common.SuccessGreen
+import com.example.shoppinglist.ui.common.formatDate
 import com.example.shoppinglist.ui.common.formatLei
+import com.example.shoppinglist.ui.common.parseQuantity
 import java.util.Locale
 import java.util.concurrent.Executors
+import kotlinx.coroutines.delay
 
 private const val TAG = "PriceScannerScreen"
+private const val SAVED_FLASH_MS = 1_200L
 
 @Composable
 fun PriceScannerScreen(
@@ -101,6 +119,19 @@ fun PriceScannerScreen(
     val recentCart by viewModel.recentCart.collectAsState()
     val saveError by viewModel.saveError.collectAsState()
     val catalogMatch by viewModel.catalogMatch.collectAsState()
+    val lastScan by viewModel.lastScan.collectAsState()
+    val haptic = LocalHapticFeedback.current
+    var showSavedFlash by remember { mutableStateOf(false) }
+
+    // Confirmarea unui produs: vibrație scurtă și mesajul „Adăugat în coș” pentru câteva clipe.
+    LaunchedEffect(sessionCount) {
+        if (sessionCount > 0) {
+            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            showSavedFlash = true
+            delay(SAVED_FLASH_MS)
+            showSavedFlash = false
+        }
+    }
 
     var hasPermission by remember {
         mutableStateOf(
@@ -168,6 +199,7 @@ fun PriceScannerScreen(
                 torchOn = torchOn,
                 onToggleTorch = { torchOn = !torchOn },
                 onOpenCard = viewModel::openCard,
+                onConfirmDetected = { viewModel.confirmDetected(onDone = onClose) },
             )
             LiveCartBar(
                 sessionCount = sessionCount,
@@ -176,6 +208,23 @@ fun PriceScannerScreen(
                 recent = recentCart,
                 onSelectStore = viewModel::selectStore,
                 onGoToList = onClose,
+            )
+        }
+
+        AnimatedVisibility(
+            visible = showSavedFlash,
+            modifier = Modifier.align(Alignment.Center),
+            enter = fadeIn() + scaleIn(initialScale = 0.8f),
+            exit = fadeOut(),
+        ) {
+            Text(
+                text = "✓ Adăugat în coș",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                modifier = Modifier
+                    .background(SuccessGreen, RoundedCornerShape(24.dp))
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
             )
         }
 
@@ -192,9 +241,10 @@ fun PriceScannerScreen(
                         initialTitle = detected?.title.orEmpty(),
                         initialPrice = detected?.price?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(),
                         reference = catalogMatch,
+                        lastScan = lastScan,
                         onRescan = viewModel::rescan,
-                        onConfirm = { title, price ->
-                            viewModel.confirm(title, price, onDone = onClose)
+                        onConfirm = { title, price, quantity ->
+                            viewModel.confirm(title, price, quantity, onDone = onClose)
                         },
                     )
                 }
@@ -324,8 +374,10 @@ private fun ScannerPanel(
     torchOn: Boolean,
     onToggleTorch: () -> Unit,
     onOpenCard: () -> Unit,
+    onConfirmDetected: () -> Unit,
 ) {
     val detectedPrice = detected?.price
+    val canConfirmDetected = detected?.title?.isNotBlank() == true
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -390,6 +442,15 @@ private fun ScannerPanel(
                 ) {
                     Text("✏️ Introdu manual")
                 }
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(
+                    onClick = onConfirmDetected,
+                    enabled = canConfirmDetected,
+                    colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen),
+                    modifier = Modifier.semantics { contentDescription = "Sunt de acord cu prețul" },
+                ) {
+                    Text("OK")
+                }
                 if (hasFlash) {
                     Spacer(modifier = Modifier.width(8.dp))
                     TextButton(onClick = onToggleTorch) {
@@ -401,19 +462,26 @@ private fun ScannerPanel(
     }
 }
 
-/** Cardul de confirmare: denumirea și prețul pot fi corectate înainte de salvarea în coș. */
+/**
+ * Cardul de confirmare: denumirea, prețul unitar și cantitatea pot fi corectate
+ * înainte de salvarea în coș. Totalul liniei (preț × cantitate) se afișează live.
+ */
 @Composable
 private fun ConfirmationCard(
     initialTitle: String,
     initialPrice: String,
     reference: CatalogProduct?,
+    lastScan: PriceObservation?,
     onRescan: () -> Unit,
-    onConfirm: (String, Double) -> Unit,
+    onConfirm: (String, Double, Int) -> Unit,
 ) {
     var title by rememberSaveable { mutableStateOf(initialTitle) }
     var priceText by rememberSaveable { mutableStateOf(initialPrice) }
+    var quantityText by rememberSaveable { mutableStateOf("1") }
     val price = parseManualPrice(priceText)
+    val quantity = parseQuantity(quantityText)
     val titleValid = title.isNotBlank()
+    val keyboard = LocalSoftwareKeyboardController.current
 
     Surface(
         modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -446,6 +514,43 @@ private fun ConfirmationCard(
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 modifier = Modifier.fillMaxWidth(),
             )
+            OutlinedTextField(
+                value = quantityText,
+                onValueChange = { quantityText = it },
+                label = { Text("Cantitate (buc.)") },
+                singleLine = true,
+                isError = quantity == null,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboard?.hide() }),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            QuantityPresetRow(
+                selected = quantity ?: 0,
+                onSelect = { quantityText = it.toString() },
+            )
+            if (price != null && quantity != null && quantity > 1) {
+                Text(
+                    text = "Total: ${(price * quantity).formatLei()} ($quantity × ${price.formatLei()})",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+            lastScan?.let { previous ->
+                val change = price?.let { it - previous.price }
+                Text(
+                    text = "Ultima scanare: ${previous.price.formatLei()} (${previous.scannedAt.formatDate()})",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                change?.takeIf { it != 0.0 }?.let { difference ->
+                    val sign = if (difference > 0) "+" else ""
+                    Text(
+                        text = "Față de ultima scanare: $sign${difference.formatLei()}",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
             reference?.let { product ->
                 Text(
                     text = "În revistă (${product.storeName.displayName}): ${product.price.formatLei()}",
@@ -466,8 +571,10 @@ private fun ConfirmationCard(
                     Text("Rescanează")
                 }
                 Button(
-                    onClick = { price?.let { onConfirm(title.trim(), it) } },
-                    enabled = titleValid && price != null,
+                    onClick = {
+                        if (price != null && quantity != null) onConfirm(title.trim(), price, quantity)
+                    },
+                    enabled = titleValid && price != null && quantity != null,
                     modifier = Modifier.weight(1f),
                 ) {
                     Text("Adaugă în coș")
@@ -528,8 +635,9 @@ private fun LiveCartBar(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     recent.forEach { product ->
+                        val quantityLabel = if (product.quantity > 1) " ×${product.quantity}" else ""
                         Text(
-                            text = "${product.title} · ${product.estimatedPrice.formatLei()}",
+                            text = "${product.title}$quantityLabel · ${product.lineTotal.formatLei()}",
                             color = Color.White.copy(alpha = 0.85f),
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier
