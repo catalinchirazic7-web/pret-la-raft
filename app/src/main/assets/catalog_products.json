@@ -1,94 +1,129 @@
 [
   {
     "storeName": "Lidl",
-    "title": "Banane",
-    "price": 4.99,
-    "category": "Alimente",
-    "validUntil": "2026-11-29"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Bere blondă",
-    "price": 22.65,
-    "category": "Alimente",
-    "validUntil": "2026-11-29"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Bere blondă",
+    "title": "Avocado Hass",
     "price": 3.99,
-    "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Bere blondă",
+    "title": "Brad natural de Crăciun, maxi, Nordmann",
+    "price": 129.0,
+    "category": "P+F",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Cartofi albi",
+    "price": 1.79,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Coppa cu Amarone della Valpolicella D.O.C.G.",
+    "price": 13.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Fructe confiate cubulețe",
+    "price": 4.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Grana Padano D.O.P, rasă",
+    "price": 11.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Kiwi Gold",
     "price": 1.99,
-    "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Bile cu miere",
-    "price": 26.99,
+    "title": "Lapte Barista UHT",
+    "price": 4.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Lămâi",
+    "title": "Lămâi cu coajă netratată",
     "price": 4.99,
     "category": "Fructe și legume",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Mere golden",
-    "price": 2.99,
+    "title": "Mere roșii",
+    "price": 3.29,
     "category": "Fructe și legume",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Mini tarte",
-    "price": 19.99,
+    "title": "Mini figurine din ciocolată",
+    "price": 14.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-24"
   },
   {
     "storeName": "Lidl",
-    "title": "Ouă cu surpriză",
-    "price": 15.99,
+    "title": "Paste Bio",
+    "price": 8.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Pomelo",
-    "price": 6.49,
+    "title": "Pere",
+    "price": 6.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Ridichi roșii",
-    "price": 1.49,
+    "title": "Roșii cherry dulci ciorchine",
+    "price": 8.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Lidl",
-    "title": "Roșii bio",
-    "price": 11.99,
-    "category": "Fructe și legume",
-    "validUntil": "2026-11-29"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Tiramisu cu pișcoturi",
-    "price": 16.99,
+    "title": "Salam secuiesc",
+    "price": 10.99,
     "category": "Alimente",
-    "validUntil": "2026-11-29"
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Steluțe de ciocolată",
+    "price": 14.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-24"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Înghețată cu alune de pădure",
+    "price": 9.14,
+    "category": "Alimente",
+    "validUntil": "2026-12-06"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Înghețată în stil italian",
+    "price": 9.14,
+    "category": "Alimente",
+    "validUntil": "2026-12-06"
   },
   {
     "storeName": "Penny",
