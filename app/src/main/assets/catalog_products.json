@@ -127,639 +127,660 @@
   },
   {
     "storeName": "Penny",
-    "title": "*ACTIVIA MIC DEJUN",
-    "price": 4.19,
+    "title": "ACE BOOSTER COLORS PARFUMAT INDEPARTARE PETE",
+    "price": 19.99,
+    "category": "Detergent, balsam si inalbitor",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "ACE BOOSTER COLORS REGULAR INDEPARTARE PETE",
+    "price": 19.99,
+    "category": "Detergent, balsam si inalbitor",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "AF MULLER IAURT CU CAPSUNI",
+    "price": 8.29,
     "category": "Iaurt",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "*BONI DE TOT CASCAVAL DALIA",
-    "price": 17.49,
-    "category": "Cascaval",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ACACIA CARBUNE GRATAR 3KG",
-    "price": 15.99,
-    "category": "Hobby, gratar si bricolaj",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ANGELLI CHERRY VERMOUTH 14% ALC. 1L + GARANTIE SGR 0.5LEI",
-    "price": 33.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "AZUGA BERE NEPASTEURIZATA 5.5%ALC. + GARANTIE SGR 0.5LEI",
-    "price": 6.99,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BARON DELICADORE CIOCOLATA CU LAPTE 4 SORTIMENTE",
-    "price": 11.29,
-    "category": "Praline si bomboane",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BERGENBIER BERE BLONDA 5% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 8.99,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BONI DE TOT URDA 400G",
-    "price": 8.49,
-    "category": "Telemea",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BUCEGI PASTA VEGETALA CU ARDEI TARTINABILA",
-    "price": 1.09,
-    "category": "Conserve carne si pate",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BUSUIOACA VIN ROSE DEMIDULCE + GARANTIE SGR 0.5LEI",
-    "price": 10.99,
-    "category": "Vin",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CERVUS VIN ALB DMS 3l",
-    "price": 34.99,
-    "category": "Vin",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "COMTIM CARNATI DE PORC TARANESTI 500G",
-    "price": 12.49,
-    "category": "Carne proaspata porc si vita",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CRISTIM MUSCHI AZUGA, FELIAT",
-    "price": 4.49,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CROCO CRACKERS SARE",
-    "price": 6.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "DANONE MIX DELICIOS CAPSUNI CAISE",
-    "price": 5.49,
+    "title": "AF MULLER IAURT CU CIRESE",
+    "price": 8.29,
     "category": "Iaurt",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "DAYSEADAY CREVETI CRUZI 16/20",
-    "price": 27.99,
-    "category": "Peste",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "DAYSEADAY FILE PANGASIUS",
-    "price": 10.99,
-    "category": "Peste",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "FAIRY DETERGENT DE VASE LEMON",
-    "price": 6.49,
-    "category": "Detergent vase",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "FILE PASTRAV SOMONAT INTREG KG",
-    "price": 69900.0,
-    "category": "Peste si icre",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "FLORENTINO BAUTURA ALCOOLICA VISINE 16% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 15.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GOOD MILK IAURT BAUT DEGR SUC FRUCTE SI AROMA",
-    "price": 4.69,
+    "title": "AF MULLER IAURT PIE.CAISE",
+    "price": 8.29,
     "category": "Iaurt",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "GRADINA PADURII ZMEURA CONGELATA",
-    "price": 14.39,
-    "category": "Legume si fructe",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC CORNULETE CU GEM",
-    "price": 7.99,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC COVRIGEI CU MAC SI SARE",
-    "price": 2.19,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC HALVITA CU ARAHIDE",
-    "price": 2.39,
-    "category": "Napolitane si nuga",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC MURATURI ASORTATE GREUTATE MASA NETA SCURSA 860GR",
-    "price": 23.99,
-    "category": "Muraturi",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC NUGA ARAHIDE",
-    "price": 1.79,
-    "category": "Napolitane si nuga",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC NUGA NUCA",
-    "price": 1.79,
-    "category": "Napolitane si nuga",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC SOS DE MAIONEZA",
-    "price": 7.49,
-    "category": "Sosuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HB MIERE POLIFLORA",
-    "price": 16.99,
-    "category": "Zahar si miere",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HB ROSII TOCATE",
-    "price": 4.49,
-    "category": "Pasta de rosii, bulion",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HB SOS DE MAIONEZA CU USTUROI",
-    "price": 7.49,
-    "category": "Sosuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HEAD&SHOULDERS SAMPON DIVERSE SORTIMENTE",
-    "price": 23.89,
-    "category": "Sampon si balsam",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HOCHLAND CASCAVAL FELII CLASIC 280G",
-    "price": 14.99,
-    "category": "Cascaval",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HULALA PREPARAT PE BAZA VEGETALA",
-    "price": 11.99,
-    "category": "Lapte condensat si frisca",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "JARDINELLE MASLINE NEGRE FARA SAMBURI 340G GREUTATE MASA NETA SCURSA 150GR",
-    "price": 4.69,
-    "category": "Masline",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "JOHNNIE WALKER RED LABEL WHISKY 700ml 40% ALCOOL .+GARANTIE SGR 0.50 LEI",
-    "price": 59.99,
+    "title": "ALEXANDRION 5*BAUTURA SPIRTOASA 37.5% ALC. 200ML + GARANTIE SGR 0.5LEI",
+    "price": 18.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LA DORNA SMANTANA DE GATIT 32% GRASIME",
-    "price": 7.99,
-    "category": "Lapte condensat si frisca",
-    "validUntil": "2026-12-01"
+    "title": "ALPRO PRODUS FERMENTAT SOIA AFINE",
+    "price": 4.29,
+    "category": "Iaurt",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LAVAZZA CAFEA MACINATA CREMA E GUSTO",
-    "price": 22.99,
+    "title": "ALPRO PRODUS FERMENTAT SOIA ZMEURA 150G",
+    "price": 4.29,
+    "category": "Iaurt",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "AMIGO CAFEA INSTANT",
+    "price": 27.49,
     "category": "Cafea",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LINCO APETIT GRASIME TARTINABILA",
-    "price": 4.89,
-    "category": "Unt si margarina",
-    "validUntil": "2026-12-01"
+    "title": "AT MULLER IAURT FRUCTE DIV. SORT.",
+    "price": 8.29,
+    "category": "Iaurt",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LOTTO ARAHIDE SNACK CU ARAHID",
-    "price": 2.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
+    "title": "ATIFCO ROYAL LINTE ROSIE",
+    "price": 3.99,
+    "category": "Orez, fasole, arpacas, soia",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LOTTO GOLD SNACK DIN PORUMB",
-    "price": 2.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
+    "title": "BARNI PRAJITURA CU CREMA DE CIOCOLATA",
+    "price": 1.49,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LOTTO MONSTERS SNACK CU GUST DE ROSII",
-    "price": 2.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
+    "title": "BARNI PRAJITURA CU CREMA DE LAPTE",
+    "price": 1.49,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "LOTTO STICKS SNACK CU BRANZA",
-    "price": 2.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MATACHE MACELARU\"CARNATI OLTENESTI",
-    "price": 8.59,
-    "category": "Salam si carnati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MELC CREMA VANILIE SI STAFIDE LA LORRAINE SRL",
-    "price": 1.25,
-    "category": "Patiserie",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MERCI ROSU BOMBOANE CIOCO ASORTATE",
-    "price": 20.99,
+    "title": "BELGIAN TRUFE CU CACAO ORIGINAL",
+    "price": 13.75,
     "category": "Praline si bomboane",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "MILKA BISCUITI CREMA CIOCOLATA",
-    "price": 9.59,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
+    "title": "BERGENBIER BERE BLONDA 5%ALC.6X330ML + GARANTIE SGR 0.5LEI",
+    "price": 19.99,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "MILKERIA EDAM FELII 200G",
-    "price": 6.99,
-    "category": "Cascaval",
-    "validUntil": "2026-12-01"
+    "title": "BIBORTENI BAUTURA CARBOGAZOASA CU SUC DE LAMAIE SI EXTRACT DE FLORI DE SOC 2L+GARANTIE SGR 0.5RON",
+    "price": 4.79,
+    "category": "Sucuri carbogazoase",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "MIX ARIPI SECTIONATE SI PULPE INFERIOARE",
-    "price": 14990.0,
-    "category": "Carne proaspata pui si curcan",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MM JAMBON CURCAN",
-    "price": 8.19,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MULLER AYRAN",
-    "price": 5.49,
+    "title": "BONI DE TOT KEFIR 3.5%GRASIME",
+    "price": 5.39,
     "category": "Lapte batut, sana si chefir",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "NESTLE CEREALE NESQUIK",
-    "price": 13.99,
-    "category": "Cereale, musli si fulgi",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "OCEAN FISH FILE DE SOMON SALBATIC",
-    "price": 5.77,
-    "category": "Peste",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PELIN CARPATIN ALB +GARANTIE SGR 0.50 LEI",
-    "price": 13.99,
-    "category": "Vin",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PELIN CARPATIN ROSE +GARANTIE SGR 0.50 LEI",
-    "price": 13.99,
-    "category": "Vin",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PENTRU TINE DE LA PENNY MUSTAR",
-    "price": 4.49,
-    "category": "Mustar si ketchup",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PENTRU TINE DE LA PENNY RULADA CU CREMA DE CACAO",
-    "price": 4.99,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PENTRU TINE DE LA PENNY RULADA CU CREMA DE CAPSUNI",
-    "price": 4.99,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PENTRU TINE DE LA PENNY RULADA CU CREMA DE VANILIE",
-    "price": 4.99,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "PERLA HARGHITEI APA MINERALA CARBOGAZIFICATA + GARANTIE SGR 0.5LEI",
-    "price": 3.19,
+    "title": "BUCOVINA APA MINERALA PLATA",
+    "price": 6.99,
     "category": "Apa",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "PT TINE DE LA PENNY SEMINTE NEGRE DE FLOAREA SOARELUI PRAJITE SI SARATE",
-    "price": 5.49,
+    "title": "CAFETIME PRAJITURA JAFFA CU JELEU DE PORTOCALA GLAZURA DE CIOCOLATA",
+    "price": 3.99,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CAFETIME PRAJITURA JAFFA CU JELEU DE ZMEURA GLAZURA DE CIOCOLATA",
+    "price": 3.99,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CARAIMAN BERE BLONA 4.6%ALC.6X500ML5+1 + GARANTIE SGR 6X0.5LEI",
+    "price": 16.95,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CAROLI CARNATI CABANOS",
+    "price": 10.99,
+    "category": "Salam si carnati",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CG SALAM BOIERESC CU SUNCA 500G",
+    "price": 12.99,
+    "category": "Salam si carnati",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CHIO SNACK CARTOFI CU GUST DE CASCAVAL",
+    "price": 3.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CHIO SNACK CARTOFI SARE",
+    "price": 3.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CHOCO\"LA MINI BATOANE ARAHIDE/ COCOS",
+    "price": 13.49,
+    "category": "Batoane ciocolata",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CREIER DE PORC PORTIONAT KG",
+    "price": 9990.0,
+    "category": "Pui/ vita",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DANONINO MIC DEJUN CAPSUNI",
+    "price": 4.29,
+    "category": "Iaurt",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DAYSEADAY CREVETI PREFIERTI DECORTICATI CALIBRU 100/200",
+    "price": 23.99,
+    "category": "Peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DAYSEADAY PALAMIDA INTREAGA",
+    "price": 29990.0,
+    "category": "Peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DAYSEADAY SARDINE INTREGI",
+    "price": 23.99,
+    "category": "Peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DAYSEADAY TRUNCHI MERLUCIU",
+    "price": 19.99,
+    "category": "Peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "Desperados bere blonda cu alcool din agave, 5,9% ALC. + GARANTIE SGR 0.5LEI",
+    "price": 5.99,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN ALB/ROSU DEMISEC + GARANTIE SGR 0.5LEI",
+    "price": 14.99,
+    "category": "Vin",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN ROSU MERLOT&FET.NEAGRA DEMISEC + GARANTIE SGR 0.5LEI",
+    "price": 14.99,
+    "category": "Vin",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN SAUVIGNON BLANC DEMISEC + GARANTIE SGR 0.5LEI",
+    "price": 14.99,
+    "category": "Vin",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FERMA NOUA VIN MERLOT&FETEASCA NEAGRA GARANTIE SGR 0.5LEI",
+    "price": 14.99,
+    "category": "Vin",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FERMA NOUA VIN SAUVIGNON BLANC DEMISEC GARANTIE SGR 0.5LEI",
+    "price": 14.99,
+    "category": "Vin",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FERRERO ROCHER SPECIALITATI CROCANTE DE NAPOLITANA CU ALUNE SI CIOCOLATA CU LAPTE",
+    "price": 14.49,
+    "category": "Praline si bomboane",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FILE SOMON INTREG CU PIELE KG",
+    "price": 79900.0,
+    "category": "Peste si icre",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FORTUNA RENDEZ-VOUS CAFEA MACINATA",
+    "price": 8.95,
+    "category": "Cafea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FORTZA FULGI PORUMB FARA ZAHAR ADAUGAT",
+    "price": 3.99,
+    "category": "Cereale, musli si fulgi",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "GRAN MARE TON MARUNTIT IN ULEI DE FLOAREA SOARELUI185G GREUTATE MASA SCURSA NETA 135GR",
+    "price": 4.39,
+    "category": "Conserve peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HANUL BOIERESC TELEMEA IBANAESTI MATURATA",
+    "price": 15.99,
+    "category": "Telemea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HB PIEPT DEZOSAT XXL KG",
+    "price": 26900.0,
+    "category": "Carne proaspata pui si curcan",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HELL BIG BUBBLES BAUTURA ENERGIZANTA CARBOGAZ. CU AROMA DE BUBBLE GUM, CONTINE CAFEINA",
+    "price": 4.39,
+    "category": "Energizante",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HELL CLASSICUS MAXIMUS BAUT.ENERGIZANTA CARBOGAZ. CU AROMA DE TUTTI FRUTTI, CU CONTINUT DE CAFEINA",
+    "price": 4.39,
+    "category": "Energizante",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HELL JUNGLE TREASURE BAUTURA ENERGIZANTA CARBOGAZ. CU AROMA DE LIME SI MENTA, CU CONTINUT DE CAFEINA",
+    "price": 4.39,
+    "category": "Energizante",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HELL TROPICAL RIDE BAUTURA ENERGIZANTA CARBOGAZ. CU AROMA DE HIBISCUS SI MANGOSTAN, CONTINE CAFEINA",
+    "price": 4.39,
+    "category": "Energizante",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "IZZI OREZ BOB ROTUND",
+    "price": 4.99,
+    "category": "Orez, fasole, arpacas, soia",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "JARDINELLE MASLINE VERZI FARA SAMBURI GREUTATE MASA NETA SCURSA 170GR",
+    "price": 4.79,
+    "category": "Masline",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "KINDER BUENO BATON NAPOL. TRASA IN CIOCO.ALBA UMP.LAPTE&ALUNE",
+    "price": 3.99,
+    "category": "Batoane ciocolata",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "KINDER BUENO BATON NAPOL. TRASA IN CIOCO.UMP.LAPTE&ALUNE",
+    "price": 3.99,
+    "category": "Batoane ciocolata",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "KRAHULIK SALAM PORC SI VITA",
+    "price": 22.99,
+    "category": "Salam si carnati",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "KRANTZ COVRIGI CROKRANZTI CU MAC SI SARE",
+    "price": 4.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "KREM MINI BANANE IN GLAZURA DE CIOCOLATA",
+    "price": 6.29,
+    "category": "Drajeuri, jeleuri si caramele",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "LACALUT PASTA DINTI DIVERSE SORTIMENTE",
+    "price": 15.99,
+    "category": "Ingrijire orala",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "LOTTO SNACK CU GUST DE PIZZA",
+    "price": 2.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "MILKA BISCUITI CHOCO MINIS CREMA CIOCOLATA CU LAPTE",
+    "price": 5.69,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "MILKA PRAJITURA UMPLUT. CREMA CACAO INVELIT CIOCO LAPTE",
+    "price": 6.59,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "MILKERIA BAUTURA PE BAZA DE LAPTE DIVERSE SORTIMENTE",
+    "price": 5.39,
+    "category": "Iaurt",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "MILKERIA EMMENTALER FELII",
+    "price": 5.99,
+    "category": "Cascaval",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "NAPOLACT CASCAVAL FELII",
+    "price": 3.9,
+    "category": "Cascaval",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "NESTEA FRUCTE DE PADURE BAUTURA RACOR.NECARBOGAZ. CU SUCURI DE FRUCTE SI EXTRACT DE CEAI NEGRU",
+    "price": 3.89,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "NESTEA PIERSICA BAUTURA RACOR.NECARBOGAZ. CU SUC DE PIERSICI SI EXTRACT DE CEAI NEGRU",
+    "price": 3.89,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "NESTLE CEREALE CHOCAPIC",
+    "price": 12.45,
+    "category": "Cereale, musli si fulgi",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "NUTLINE SEMINTE PESTRITE DE FLOAREA SOARELUI",
+    "price": 5.99,
     "category": "Alune si seminte",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "PUFINA HARTIE IG.PORT&SCORT. 4STR 8ROLE",
+    "title": "PAINE MULTISEMINTE Hanul Boieresc",
+    "price": 5.99,
+    "category": "Patiserie",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PAPI BATON CIOCOLATA CREMA LAPTE",
+    "price": 1.85,
+    "category": "Batoane ciocolata",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PENNY FASOLE GALBENA TAIATA 1KG",
+    "price": 6.99,
+    "category": "Legume si fructe",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PENNY PYRAMIDE CEAI DIV. SORTIMENTE 20X2G",
+    "price": 3.99,
+    "category": "Ceai, cacao",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PEPSI REGULAR NRGB + GARANTIE SGR 0.5LEI",
+    "price": 1.62,
+    "category": "Sucuri carbogazoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PT TINE DE LA PENNY SEMINTE ALBE DE FLOAREA SOARELUI PRAJITE SI SARATE",
+    "price": 5.99,
+    "category": "Alune si seminte",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PUFINA TRADITII ROMANESTI HARTIE IGIENICA 3STR",
     "price": 13.99,
     "category": "Hartie igienica",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "RIO MARE PATE DE TON",
-    "price": 9.99,
-    "category": "Conserve peste",
-    "validUntil": "2026-12-01"
+    "title": "PULPE SUPERIOARE CU OS SI INFERIOARE KG",
+    "price": 13990.0,
+    "category": "Carne proaspata pui si curcan",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "RUSTY CARTOFI CONGELATI ONDULATI",
-    "price": 6.99,
-    "category": "Legume si fructe",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALBAC SALAM SIBIU 300g",
-    "price": 25.99,
-    "category": "Salam si carnati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALTO CHIPSURI DIN PORUMB DIVERSE SORTIMENTE SARE/ CASCAVAL 200G",
-    "price": 3.99,
-    "category": "Chipsuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALTO SOS PENTRU TORTILLA CU BRANZA",
-    "price": 5.99,
-    "category": "Chipsuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALTO SOS PENTRU TORTILLA HOT SALSA",
-    "price": 5.99,
-    "category": "Chipsuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALTO SOS PENTRU TORTILLA MILD SALSA 310G",
-    "price": 5.99,
-    "category": "Chipsuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SALTO SOS TORTILLA DIVERSE SORTIMENTE BRANZA/ HOT SALSA/ MILD SALSA",
-    "price": 5.99,
-    "category": "Chipsuri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SAN FABIO PIURE DE ROSII",
-    "price": 0.67,
-    "category": "Pasta de rosii, bulion",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SAN FABIO PRODUS DE COFETARIE CU AROMA DE TIRAMISU",
-    "price": 9.99,
-    "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SANCHO PAELLA CU CREVETI, MIDII SI PUI",
-    "price": 8.99,
-    "category": "Semipreparate",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SCHAUMA SAMPON PAR DIVERSE SORTIMENTE",
-    "price": 12.99,
-    "category": "Sampon si balsam",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SEGAFREDO ESPRESSO CASA CAFEA BOABE",
-    "price": 39.99,
-    "category": "Cafea",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SEGAFREDO INTERMEZZO CAFEA MACINATA",
-    "price": 18.99,
-    "category": "Cafea",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SEGAFREDO PASSIONE ESPRESSO INTENSO CAFEA BOABE",
-    "price": 69.99,
-    "category": "Cafea",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SEGAFREDO SELEZIONE ESPRESSO FORTE E INTENSO CAFEA BOABE",
-    "price": 69.99,
-    "category": "Cafea",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SPORNIC ULEI FL.SOARELUI",
-    "price": 8.39,
-    "category": "Ulei si otet",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TABULA LIGNA KABANOSSI STICKS BRA&CHILI 120G",
-    "price": 6.99,
-    "category": "Salam si carnati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TABULA LIGNA KABANOSSI STICKS CLASIC & PORC 120G",
-    "price": 6.99,
-    "category": "Salam si carnati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TABULA LIGNA SUNCA DE PORC FIARTA",
-    "price": 5.99,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TABULA LIGNA SUNCA KASSELER AFUMATA",
-    "price": 5.99,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TABULA LIGNA SUNCA KASSELER CU PAPRIKA",
-    "price": 5.99,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TEDI SUC PIERSICA MORCOV MAR + GARANTIE SGR 0.5LEI",
-    "price": 5.99,
+    "title": "PURISSIMA SUC DE MERE 100%",
+    "price": 4.49,
     "category": "Sucuri necarbogazoase",
-    "validUntil": "2026-12-01"
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "TIGAIE ADANCA 24CM",
-    "price": 49.99,
-    "category": "Unica folosinta si menaj",
-    "validUntil": "2026-12-01"
+    "title": "RAMA MAESTRO GRASIME TARTIN.",
+    "price": 4.99,
+    "category": "Unt si margarina",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "TIGAIE ADANCA 28CM",
-    "price": 59.99,
-    "category": "Unica folosinta si menaj",
-    "validUntil": "2026-12-01"
+    "title": "RULOU CU SCORTISOARA FORNETTI ROMANIA SRL",
+    "price": 1.79,
+    "category": "Patiserie",
+    "validUntil": "2026-12-08"
   },
   {
     "storeName": "Penny",
-    "title": "TOCATOR BAMBUS 20X30CM",
-    "price": 11.99,
-    "category": "Unica folosinta si menaj",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZAREA 5* BAUTURA SPIRTOASA 37,5% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 31.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-01"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZUZU IAURT NATURAL 3% GRASIME",
+    "title": "SCANDIA SIBIU PATE DE PORC 24% FICAT",
     "price": 3.99,
-    "category": "Iaurt",
-    "validUntil": "2026-12-01"
+    "category": "Conserve carne si pate",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SCANDIA SIBIU PATE DE PUI INTEGRAL 20% FICAT",
+    "price": 3.99,
+    "category": "Conserve carne si pate",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SNACK VEGETAL",
+    "price": 7.99,
+    "category": "Salam si carnati",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "STAROPRAMEN BERE5%ALC 6X500ML 5+1 + GARANTIE SGR0.5LEIX6BUC",
+    "price": 18.49,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TCHIBO CAFFISIMO CAPSULE CAFEA DIVERSE SORTIMENTE 10X7.4G",
+    "price": 13.49,
+    "category": "Cafea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TCHIBO CAFISSIMO CAFFE RICH 10X7.4G",
+    "price": 13.49,
+    "category": "Cafea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TCHIBO CAFISSIMO ESPRESSO ELEGANT AROMA 10X7.0G",
+    "price": 13.49,
+    "category": "Cafea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TCHIBO CAFISSIMO ESPRESSO INTENSE AROMA 10X7.5G",
+    "price": 13.49,
+    "category": "Cafea",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TEACHERS WHISKY 40% ALC. + GARANTIE SGR 0.5LEI",
+    "price": 49.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TEDI SUC MORCOV-MAR PIERSICI",
+    "price": 1.79,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TEDI SUC MORCOV-MAR ZMEURA",
+    "price": 1.79,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TOFFIFEE PRALINE UMP CREMA CARAMEL&CR.ALUNE PAD.INVEL.CIOCO",
+    "price": 8.99,
+    "category": "Praline si bomboane",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TRUNCHI DE MERLUCIU 0% GLAZURA",
+    "price": 19.99,
+    "category": "Peste",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "VANISH GEL SCOS PETE PINK",
+    "price": 12.59,
+    "category": "Detergent, balsam si inalbitor",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "ZAREA HUGO COCKAIL EFERVESCENT CU SUC DE LAMAIE EXTR.DE MENTA SI SOC8%ALC275ML+GARANTIE SGR0.50LEI",
+    "price": 6.99,
+    "category": "Sampanie, prosecco",
+    "validUntil": "2026-12-08"
+  },
+  {
+    "storeName": "Penny",
+    "title": "ZAREA SPRITZ COKTAIL EFERVESC.CU SUC DE PORTOCALE EXTRACT DE PELIN,8% ALC275ML+GARANTIE SGR0.50LEI",
+    "price": 6.99,
+    "category": "Sampanie, prosecco",
+    "validUntil": "2026-12-08"
   }
 ]
