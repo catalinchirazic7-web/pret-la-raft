@@ -1,129 +1,129 @@
 [
   {
     "storeName": "Lidl",
-    "title": "Avocado Hass",
-    "price": 3.99,
-    "category": "Fructe și legume",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Brad natural de Crăciun, maxi, Nordmann",
-    "price": 129.0,
-    "category": "P+F",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Cartofi albi",
-    "price": 1.79,
-    "category": "Fructe și legume",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Coppa cu Amarone della Valpolicella D.O.C.G.",
-    "price": 13.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Fructe confiate cubulețe",
+    "title": "Acadele bastonașe",
     "price": 4.99,
     "category": "Alimente",
-    "validUntil": "2026-12-06"
+    "validUntil": "2026-12-25"
   },
   {
     "storeName": "Lidl",
-    "title": "Grana Padano D.O.P, rasă",
+    "title": "Broccoli",
+    "price": 5.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Caracatiță",
+    "price": 8.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Cartofi roșii",
+    "price": 9.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Ciuperci grill Champignon albe",
+    "price": 12.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Cotlet de porc",
+    "price": 1.89,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Crenvurști de porc",
+    "price": 13.98,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Creveți",
+    "price": 9.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Falafel",
+    "price": 6.49,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Fasole bătută",
+    "price": 3.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Lămâi",
+    "price": 4.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Mango",
+    "price": 5.49,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Pomelo",
+    "price": 6.49,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Pulpe de pui, superioare și inferioare",
+    "price": 1.39,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Pâine rustică cu fulgi de cartofi",
+    "price": 3.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Rahat pentru cozonac",
+    "price": 9.99,
+    "category": "Alimente",
+    "validUntil": "2026-12-13"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Rolă de bucătărie",
     "price": 11.99,
     "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Kiwi Gold",
-    "price": 1.99,
-    "category": "Fructe și legume",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Lapte Barista UHT",
-    "price": 4.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Lămâi cu coajă netratată",
-    "price": 4.99,
-    "category": "Fructe și legume",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Mere roșii",
-    "price": 3.29,
-    "category": "Fructe și legume",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Mini figurine din ciocolată",
-    "price": 14.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-24"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Paste Bio",
-    "price": 8.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Pere",
-    "price": 6.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Roșii cherry dulci ciorchine",
-    "price": 8.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Salam secuiesc",
-    "price": 10.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Steluțe de ciocolată",
-    "price": 14.99,
-    "category": "Alimente",
-    "validUntil": "2026-12-24"
+    "validUntil": "2026-12-13"
   },
   {
     "storeName": "Lidl",
     "title": "Înghețată cu alune de pădure",
-    "price": 9.14,
+    "price": 18.29,
     "category": "Alimente",
-    "validUntil": "2026-12-06"
-  },
-  {
-    "storeName": "Lidl",
-    "title": "Înghețată în stil italian",
-    "price": 9.14,
-    "category": "Alimente",
-    "validUntil": "2026-12-06"
+    "validUntil": "2026-12-13"
   },
   {
     "storeName": "Penny",
