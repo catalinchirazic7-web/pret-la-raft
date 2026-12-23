@@ -8,688 +8,513 @@
   },
   {
     "storeName": "Penny",
-    "title": "?*GALEO CUISOARE 8G",
-    "price": 2.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
+    "title": "*DRUMUL DE LA VIE MUSC.PINOT GRASA + GARANTIE SGR 0.5LEI",
+    "price": 8.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "ALEX STAR CASTRAVETI IN OTET 9-12 CM GREUTATE MASA NETA SCURSA 850GR",
-    "price": 9.99,
-    "category": "Muraturi",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ALEXANDRION 7* BAUTURA SPIRTOASA 37.5% ALCOOL 700ML+2PAH+GARANTIE SGR 0.50 LEI",
+    "title": "ALEXANDRION 7* BAUTURA SPIRTOASA37.5% ALCOOL 700ML+2PAH+GARANTIE SGR 0.50 LEI",
     "price": 69.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "ALPRO BĂUTURĂ DIN COCOS MIGDALE",
-    "price": 11.99,
-    "category": "Lapte proaspat si UHT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "AQUA CARPATICA APA MINERALA PLATA + GARANTIE SGR 0.5LEI",
-    "price": 3.29,
-    "category": "Apa",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "AT SAN FABIO MIX GRANA PADANO RAS/FULGI",
-    "price": 10.99,
-    "category": "Crema de branza, specialitati",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BALLENTINE S WHISKY 40% ALC 2 PAHARE+GARANTIE SGR 0.50 LEI",
+    "title": "BALLENTINE S WHISKY 40%ALC 2 PAHARE + GARANTIE SGR 0.50 LEI",
     "price": 59.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "BECIUL DOMNESC PINOT NOIR DEMISEC 750ML + GARANTIE SGR 0.50 LEI",
-    "price": 17.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
+    "title": "BECK\"S BERE BLONDA5%ALC 6X500ML5+1 + GARANTIE SGR 0.5LEIX6BUC",
+    "price": 16.99,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "BECIUL DOMNESC VIN FET.NEAGRA DEMIDULCE+GARANTIE SGR 0.5RON",
-    "price": 17.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
+    "title": "BONI DE TOT CASCAVAL DALIA",
+    "price": 8.99,
+    "category": "Cascaval",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "BECIUL DOMNESC VIN SAUV.BLANC DEMISEC+GARANTIE 0.5RON",
-    "price": 17.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BIBORTENI APA MINERALA CARBOGAZOASA FORTE + GARANTIE SGR 0.5LEI",
-    "price": 2.95,
-    "category": "Apa",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BONI DE TOT BRANZA PROASPATA SLABA DE VACA",
-    "price": 13.99,
-    "category": "Telemea",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BONI DE TOT LAPTE BATUT 2% GRAS",
-    "price": 2.49,
+    "title": "BONI DE TOT LAPTE BATUT 2% GRASIME",
+    "price": 4.85,
     "category": "Lapte batut, sana si chefir",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "BONI DE TOT LAPTE CONSUM INTEGRAL 3,5%",
-    "price": 4.49,
-    "category": "Lapte proaspat si UHT",
-    "validUntil": "2026-12-22"
+    "title": "BONI DE TOT MOZZARELLA",
+    "price": 13.99,
+    "category": "Crema de branza, specialitati",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "BONI DE TOT SMANTANA 20% GRASIME",
-    "price": 11.99,
+    "price": 5.29,
     "category": "Smantana",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "BUCEGI PATE DE PUI 20% FICAT",
-    "price": 5.79,
-    "category": "Conserve carne si pate",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "BUCOVINA BAUTURA RACORITOARE NECARBOGAZ. CU SUC DE LAMAIE 1.5L+GARANTIE SGR 0.5LEI",
-    "price": 3.99,
-    "category": "Apa",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CAFETIME FURSECURI ASORTATE",
-    "price": 24.99,
+    "title": "BOROMIR PISCOTURI",
+    "price": 4.99,
     "category": "Biscuiti, fursecuri, prajituri",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "CALINDAR GOGONELE IN OTET",
-    "price": 9.99,
-    "category": "Muraturi",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CALINDAR GOGOSARI UMPLUTI CU VARZA",
-    "price": 22.99,
-    "category": "Muraturi",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CAPTAIN MORGAN BAUT.ALC.PE BAZA DE ROM 35% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 54.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CARAIMAN BERE BLONA 4.6%ALC.6X330ML SE POATE ACHIZ SI LA BUCATA+GARANTIE SGR 6X0.5LEI",
-    "price": 15.25,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CASA GUSTULUI LEBAR",
+    "title": "BROCOLI 450G",
     "price": 4.99,
+    "category": "Legume si fructe",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "BUCOVINA APA MINERALA PLATA + GARANTIE SGR 0.5LEI",
+    "price": 3.29,
+    "category": "Apa",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CAFETIME BISCUITI DIGESTIVI",
+    "price": 5.29,
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "CASA GUSTULUI JUMARI",
+    "price": 11.99,
     "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "CASABLANCA CREMA CAFEA INSTANT",
-    "price": 10.49,
-    "category": "Cafea",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CASTEL HUNIADE FETEASCA REGALA DEMISEC750ML +GARANTIE SGR 0.50 LEI",
-    "price": 18.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CASTEL HUNIADE VIN ROZE DEMISEC 750ML +GARANTIE SGR 0.50 LEI",
-    "price": 18.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CHIVAS WISHKY 12YO. 40% ALC +2PAHARE+GARNTIE SGR 0.50BANI",
-    "price": 129.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CHOCO\"LA CIOCOLATA PENTRU PRAJITURI CU MINIM 52% CACAO",
-    "price": 8.99,
-    "category": "Tablete ciocolata",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "COLONIAL FULGI DE NUCA DE COCOS",
-    "price": 1.99,
-    "category": "Ingrediente patiserie",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CORONA BERE BLONDA 4.5% ALCOOL 330ML SE POATE ACH SI LA BUC+GARANTIE STICLA BRAND 0.5RON",
-    "price": 5.99,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "COTNARI BUSUIOACA VIN ROSE DEMIDULCE + GARANTIE SGR 0.5LEI",
-    "price": 13.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CRISTIM KAIZER AFUMAT",
-    "price": 13.99,
-    "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CROCO CRACKERS SUSAN SI MAC",
-    "price": 1.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CROCO STICKS CU SARE",
-    "price": 1.69,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "CROISSANT CU CACAO SI ALUNE LANTMANNEN UNIBAKE",
-    "price": 2.49,
-    "category": "Patiserie",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "DOMENIILE DAVIDESCU RARA NEAGRA&SAPERAVI VIN ROSU SEC 13.5% ALC 750ML+GARANTIE SGR 0.50 LEI",
-    "price": 26.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "DOMENIILE DAVIDESCU VIN ALB SEC CHARDONNAY 750ML 12.5% ALCOOL+ GARANTIE SGR 0.50 LEI",
-    "price": 26.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "DUREX PACHET 3 PREZERVATIVE INTENSE ORGASMIC",
-    "price": 18.69,
-    "category": "Plasturi, prezervative",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO BOIA DE ARDEI DULCE",
-    "price": 4.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO CIMBRU",
-    "price": 1.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO CONDIMENTE PENTRU CARNATI",
-    "price": 1.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO CONDIMENTE PENTRU SARMALE",
-    "price": 1.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO CONDIMENTE PENTRU VIN FIERT",
-    "price": 1.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO FOI DE DAFIN",
-    "price": 1.79,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO PIPER NEGRU MACINAT",
-    "price": 5.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GALEO SCORTISOARA MACINATA",
-    "price": 1.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GRASA DE COTNARI VIN ALB DEMIDULCE + GARANTIE SGR 0.5LEI",
-    "price": 13.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "GRASA DE COTNARI VIN ALB DEMISEC + GARANTIE SGR 0.5LEI",
-    "price": 13.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIEREESC Castraveti in otet 9-12cm GREUTATE MASA NETA SCURSA 850GR",
+    "title": "CASA GUSTULUI SUNCA PRAGA",
     "price": 9.99,
-    "category": "Muraturi",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC MAZARE VERDE BOABE GREUTATE MASA NETA SCURSA 410GR",
-    "price": 3.99,
-    "category": "Conserve legume",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC PAINE ALBA CU MAIA Vel Pitar SA",
-    "price": 6.49,
-    "category": "Patiserie",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "HANUL BOIERESC TOBA KG",
-    "price": 30990.0,
     "category": "Sunca si alte specialitati",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "HB CASCAVAL AFUMAT",
-    "price": 11.49,
-    "category": "Cascaval",
-    "validUntil": "2026-12-22"
+    "title": "CHIVAS WISHKY 12YO.40%ALC + 2PAHARE + GARNTIE SGR 0.50BANI",
+    "price": 126.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "HELL BAUTURA CARBOGAZOASA VITAMINIZATA AR.TUTTI-FRUTTI, CONT.CAFEINA+GARANTIE SGR 0.5 LEI",
-    "price": 2.79,
-    "category": "Energizante",
-    "validUntil": "2026-12-22"
+    "title": "COREGA CREMA ADEZIVA DIVERSE SORTIMENTE",
+    "price": 19.99,
+    "category": "Ingrijire orala",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "HOCHLAND MARGELE DE BRANZA",
-    "price": 5.99,
+    "title": "COVALACT IAURT CREMOS 5%",
+    "price": 2.19,
+    "category": "Iaurt",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DELACO MASCARPONE",
+    "price": 11.99,
     "category": "Crema de branza, specialitati",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DEMI BAGHETA FRENCH LA LORRAINE SRL",
+    "price": 0.99,
+    "category": "Patiserie",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN ALB DEMISEC",
+    "price": 19.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN ROSU DEMISEC",
+    "price": 19.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DRUMUL DE LA VIE VIN ROZE/ROSU GARANTIE SGR 0.5LEI",
+    "price": 8.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DUREX PREZERVATIV FEEL THIN",
+    "price": 11.89,
+    "category": "Plasturi, prezervative",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "DUREX PREZERVATIVE DIVERSE SORTIMENTE",
+    "price": 11.89,
+    "category": "Plasturi, prezervative",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FANTA TROPICAL BAUTURA RACORITOARE CARBOGAZOASA CU GUST TROPICAL 2L",
+    "price": 8.79,
+    "category": "Sucuri carbogazoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FILOXENIA MINI PLACINTE CU BRANZA",
+    "price": 11.99,
+    "category": "Patiserie congelata",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "FILOXENIA PLACINTA GRECEASCA SPIRALA DIN FOI CU BRANZA",
+    "price": 14.99,
+    "category": "Patiserie congelata",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "GRANINI MERE SUC DE MERE OBTINUT DIN SUC CONCENTRAT DE MERE. CONTINUT DE FRUCT 100%",
+    "price": 9.69,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HAIDUC BERE BLONDA 500ML 5%ALC DOZA +GARANTIE SGR 0.5LEI",
+    "price": 2.29,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HAIDUC BERE BLONDA DOZA 5%ALC. GARANTIE SGR 0.5LEI",
+    "price": 2.29,
+    "category": "Bere blonda si bruna",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HANUL BOIERESC MUSTAR CLASIC CU BOABE",
+    "price": 3.49,
+    "category": "Mustar si ketchup",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "HANUL BOIERESC SOS DE MAIONEZA",
+    "price": 7.99,
+    "category": "Sosuri",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "JACK DANIEL\"S&COCA COLA BAUT.ALC.5%ACL.CU WHISKEY 12.5% BAUT.CARB.COCA-COLA87,5%330ML+GARANTIESGR0.50LEI",
     "price": 9.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "JAGERMEISTER LICHIOR PLANTE 35% ALC. + GARANTIE SGR 0.5LEI",
+    "price": 54.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "JAMESON WHISKEY 40% ALC.700ML+2PAHARE .+GARANTIE SGR 0.50 LEI",
-    "price": 94.99,
+    "price": 75.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "JIDVEI TRADITIONAL VIN FETEASCA REGALA DEMISEC + GARANTIE SGR 0.5LEI",
-    "price": 14.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "JIDVEI TRADITIONAL VIN RIESLING SEC + GARANTIE SGR 0.5LEI",
-    "price": 14.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
+    "title": "JIM BEAM WHISKY 40% ALC. + GARANTIE SGR 0.5LEI",
+    "price": 54.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "JIM BEAM WHISKY 40% ALC.+2PAHARE +GARANTIE SGR 0.50 LEI",
-    "price": 69.99,
+    "price": 66.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "JULIUS MEINL CAFEA BOABE CAFFE CREMA INTENSO 1KG",
-    "price": 64.99,
-    "category": "Cafea",
-    "validUntil": "2026-12-22"
+    "title": "LINCO PATISERO ALUAT FOIETAJ",
+    "price": 9.89,
+    "category": "Patiserie congelata",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "LABEL 5 SCOTCH WHISKY BLENDED 40% ALC 700ML .+GARANTIE SGR 0.50 LEI",
-    "price": 52.99,
+    "title": "MATACHE MACELARU\" CARNATI DURDULII 350G",
+    "price": 14.99,
+    "category": "Salam si carnati",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "MILCOV BAUTURA SPIRTOASA 28% ALC + GARANTIE SGR 0.5LEI",
+    "price": 17.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "LION BATON UMP CARAMEL&NAPOLIT. ACOP CEREALE GRAU SI CIOCO LAPTE",
-    "price": 3.99,
-    "category": "Batoane ciocolata",
-    "validUntil": "2026-12-22"
+    "title": "MIX ARIPI SECTIONATE SI PULPE INFERIOARE",
+    "price": 14990.0,
+    "category": "Carne proaspata pui si curcan",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "LOTTO CLASIC SNACK DIN PORUMB CU BRANZA",
-    "price": 2.99,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MAISON APA DE PARFUM DIVERSE SORTIMENTE",
-    "price": 25.99,
-    "category": "Deodorant",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "MARKOMILK LAPTE CONDENSAT INDULCIT",
+    "title": "NOS BONI DE TOT CASCAVAL DALIA",
     "price": 8.99,
-    "category": "Ingrediente patiserie",
-    "validUntil": "2026-12-22"
+    "category": "Cascaval",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "NUTLINE SEMINTE ALBE USOR SARATE",
-    "price": 9.99,
-    "category": "Alune si seminte",
-    "validUntil": "2026-12-22"
+    "title": "OLYMPUS TELEMEA DE CAPRA",
+    "price": 7.99,
+    "category": "Telemea",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "PENTRU TINE DE LA PENNY BISCUITI CU SARE",
-    "price": 1.79,
-    "category": "Covrigei,pufuleti si mixuri",
-    "validUntil": "2026-12-22"
+    "title": "PURCARI 1827 VIN SAUVIGNON BLANC SEC + GARANTIE SGR 0.5LEI",
+    "price": 24.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "RETEZAT MIX BRANZETURI RASE",
-    "price": 9.99,
-    "category": "Crema de branza, specialitati",
-    "validUntil": "2026-12-22"
+    "title": "PURCARI CHARDONNAY VIN ALB SEC + GARANTIE SGR 0.5LEI",
+    "price": 24.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PURCARI RARA NEAGRA VIN ROSU SEC + GARANTIE SGR 0.5LEI",
+    "price": 24.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "PURCARI ROSE VIN SEC + GARANTIE SGR 0.5LEI",
+    "price": 24.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "ROBBY BUBBLE CAPSUNA 750ML+PARTY KIT +GARANTIE SGR 0.50 LEI",
     "price": 26.99,
     "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "ROBBY BUBBLE CAPSUNI/PIERSICI 750ML +GARANTIE SGR 0.50 LEI",
-    "price": 9.99,
-    "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ROYAL CREAM WHISKY 16% ALC 500ML+2PAHARE +GARANTIE SGR 0.50 LEI",
+    "title": "ROYAL CREAM WHISKY 16%ALC500ML+2PAHARE +GARANTIE SGR 0.50 LEI",
     "price": 48.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "SAN FABIO GRANA PADANO FULGI",
-    "price": 10.99,
+    "title": "SAN FABIO GRANA PADANO",
+    "price": 16.49,
     "category": "Crema de branza, specialitati",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "SAN FABIO GRANA PADANO RAS",
-    "price": 10.99,
-    "category": "Crema de branza, specialitati",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SCHWABEN WEIN ROSU DD CAB.SAUV&PINOT NOIR+GARANTIE SGR0.5RON",
-    "price": 14.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SCHWABEN WEIN VIN ROZE DEMIDULCE+GARANTIA SGR 0.5RON",
-    "price": 14.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SGR*HAIDUC BERE BLONDA STICLA 5%ALC330ML",
-    "price": 2.49,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SGR*HAIDUC BERE BLONDA STICLA 5%ALC500M",
-    "price": 3.29,
-    "category": "Bere blonda si bruna",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SGR*SCHWABEN WEIN FET REG/REISL750ML",
-    "price": 14.99,
-    "category": "Vin",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SHERIDAN\"S LICHIOR CAFEA 15,5% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 56.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "STALINSKAYA VODKA 40% ALC 700ML+2PAHARE+GARANTIE SGR 0.5LEI",
-    "price": 49.99,
-    "category": "Spirtoase",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "SWEET BUDDIES CARAMELE TOFFEE CU GUST DE LAPTE",
-    "price": 5.89,
-    "category": "Drajeuri, jeleuri si caramele",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "TECSA RAHAT PENTRU COZONAC",
+    "title": "SAN FABIO TORT DE CIOCOLATA CU GLAZURA CACAO SI UMPLUT.CACAO",
     "price": 9.99,
-    "category": "Napolitane si nuga",
-    "validUntil": "2026-12-22"
+    "category": "Biscuiti, fursecuri, prajituri",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "V33 BAUTURA SPIRTOASA 33% ALC. + GARANTIE SGR 0.5LEI",
-    "price": 18.99,
+    "title": "SANGE DE TAUR ROSU / ROZE",
+    "price": 11.99,
+    "category": "Vin",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SOOCITZI CU MASLINE SI ROZMARIN",
+    "price": 5.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SOOCITZI CU SARE DE MARE SI MIERE",
+    "price": 5.99,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "STALINSKAYA MUSIC MERISOR 12 BUC LIME/MINT 12 BUC 4%ALC.275ML.+GARANTIE SGR 0.50 LEI",
+    "price": 5.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "VARZA MURATA",
-    "price": 499.0,
-    "category": "Legume, salate si verdeturi",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "VITAMIN AQUA APA CU VITAMINE SI MAGNEZIU AROMA DE PERE SI AFINE 0.6L + GARANTIE SGR 0.5 RON",
-    "price": 4.25,
-    "category": "Apa",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "VITAMIN AQUA APA CU VITAMINE SI MAGNEZIU ZERO AROMA ACAI COACAZE NEGRE 0.6L+GARANTIE SGR 0.5RON",
-    "price": 4.25,
-    "category": "Apa",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "WEMBLEY GIN 40% ALC 700ML+2 PAHARE+GARANTIE SGR 0.5LEI",
-    "price": 57.99,
+    "title": "STALINSKAYA VODKA 40% ALC. + GARANTIE SGR 0.5LEI",
+    "price": 38.89,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "STALINSKAYA VODKA 40%ALC 700ML+2PAHARE+GARANTIE SGR 0.5LEI",
+    "price": 41.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SUPORTERO SPIRALE CU CASCAVAL",
+    "price": 6.69,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SUPORTERO SPIRALE SIMPLE",
+    "price": 6.69,
+    "category": "Covrigei,pufuleti si mixuri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "SWEET BUDDIES MIX BEZELE COLORATE",
+    "price": 6.89,
+    "category": "Drajeuri, jeleuri si caramele",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TCHIBO GOLD SELECTION CREDMA CAFEA INSTANT 180G",
+    "price": 23.99,
+    "category": "Cafea",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TRANSILVANIA NUTS MIEZ DE NUCA",
+    "price": 24.99,
+    "category": "Ingrediente patiserie",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TYMBARK COOL ANANAS BAUTURA NECARBOGAZ. CU SUC DE ANANAS + GARANTIE SGR 0.50 BANI",
+    "price": 6.49,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TYMBARK COOL BANANE CAPSUNI BAUTURA NECARBOGAZ. SUCURI DE FRU.(BAN/CAPSUNI) 2L+GARANTIE SGR 0.5LEI",
+    "price": 6.49,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "TYMBARK COOL PORTOCALE 12% + GARANTIE SGR 0.5LEI",
+    "price": 6.49,
+    "category": "Sucuri necarbogazoase",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "VIVA CHIPS AROMA PUI PRODUS EXPANDAT CU AROMA PUI",
+    "price": 4.69,
+    "category": "Chipsuri",
+    "validUntil": "2026-12-29"
+  },
+  {
+    "storeName": "Penny",
+    "title": "WEMBLEY GIN 40% ALC700ML+2 PAHARE+GARANTIE SGR 0.5LEI",
+    "price": 53.99,
+    "category": "Spirtoase",
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "WYBOROWA VODKA CU 2 PAHARE 0.7l 37.5% ALC +GARANTIE SGR 0.5 LEI",
     "price": 48.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "XXL GALEO USTUROI GRANULAT",
-    "price": 4.99,
-    "category": "CONDIMENTE,SARE,PROD INSTANT",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZAREA 5*37.5% ALC. 500ML+2PAHARE +GARANTIE SGR 0.50 BANI",
+    "title": "ZAREA 5*37.5%ALC.500ML+2PAHARE +GARANTIE SGR 0.50 BANI",
     "price": 54.99,
     "category": "Spirtoase",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "ZAREA CRYSTAL COLLECTION VIN SPUMANT ALB DMS + GARANTIE SGR 0.5LEI",
-    "price": 16.99,
+    "title": "ZAREA LAMBRUSCO VIN PETIANT ROSE 7.5%ALC. + GARANTIE SGR 0.5LEI",
+    "price": 19.99,
     "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZAREA FRUTTINI COCKTAIL EFER.CU SUC CAPSUNI 750ML + GARANTIE SGR 0.5LEI",
-    "price": 16.99,
-    "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZAREA FRUTTINI COCKTAIL EFER.CU SUC PIERSICI 750ML + GARANTIE SGR 0.5LEI",
-    "price": 16.99,
-    "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
-  },
-  {
-    "storeName": "Penny",
-    "title": "ZAREA PROSECCO ALB EXTRASEC 11% ALC + GARANTIE SGR 0.5LEI",
-    "price": 32.99,
-    "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "ZAREA ROYAL GOLD COCKTAIL EFERVESCENT DEMISEC 1,5L +GARANTIE SGR 0.50 LEI",
     "price": 76.89,
     "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
     "title": "ZAREA ROYAL GOLD COCKTAIL EFERVESCENT DEMISEC 750ML+2PAHARE+ GARANTIE SGR 0.5LEI",
     "price": 68.99,
     "category": "Sampanie, prosecco",
-    "validUntil": "2026-12-22"
+    "validUntil": "2026-12-29"
   },
   {
     "storeName": "Penny",
-    "title": "ZUZU LAPTE 1,5%GRAS SEMIDEGRESAT",
-    "price": 11.99,
-    "category": "Lapte proaspat si UHT",
-    "validUntil": "2026-12-22"
+    "title": "ZIZIN APA NATURALA PLATA",
+    "price": 5.99,
+    "category": "Apa",
+    "validUntil": "2026-12-29"
   }
 ]
