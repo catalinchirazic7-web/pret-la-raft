@@ -13,7 +13,6 @@ import com.example.shoppinglist.data.PriceObservation
 import com.example.shoppinglist.data.ShoppingItem
 import com.example.shoppinglist.data.ShoppingRepository
 import com.example.shoppinglist.data.TargetStore
-import com.example.shoppinglist.ocr.DetectionStabilizer
 import com.example.shoppinglist.ocr.ScanResult
 import com.example.shoppinglist.ocr.StablePrice
 import com.example.shoppinglist.ui.catalog.CatalogMatcher
@@ -46,7 +45,6 @@ class PriceScannerViewModel(
     initialStore: TargetStore,
 ) : ViewModel() {
 
-    private var stabilizer = DetectionStabilizer()
 
     private val _detected = MutableStateFlow<StablePrice?>(null)
     /** Ultimul preț stabil citit de pe etichetă (preț și denumire). */
@@ -116,17 +114,13 @@ class PriceScannerViewModel(
         }
     }
 
-    /** Primește rezultatul unui cadru OCR; ignorat cât timp cardul de confirmare e deschis. */
     fun onFrameResult(result: ScanResult) {
         if (_cardOpen.value) return
-        val stable = stabilizer.add(result)
-        if (stable != null) {
-            _detected.value = stable
-            if (stabilizer.isArmed) openCard()
-        }
+        val price = result.price ?: return
+        _detected.value = StablePrice(price.value, result.title)
+        openCard()
     }
 
-    /** Deschide cardul de confirmare (automat la un preț stabil, sau manual). */
     fun openCard() {
         _cardId.value = _cardId.value + 1
         _cardOpen.value = true
@@ -138,7 +132,6 @@ class PriceScannerViewModel(
 
     /** Închide cardul fără salvare și reia scanarea. */
     fun rescan() {
-        stabilizer.disarm()
         _detected.value = null
         _cardOpen.value = false
         _lastScan.value = null
@@ -147,13 +140,11 @@ class PriceScannerViewModel(
     fun endSession(initialStore: TargetStore) {
         rescan()
         selectStore(initialStore)
-        stabilizer = DetectionStabilizer()
         _sessionCount.value = 0
     }
 
     fun selectStore(store: TargetStore) {
         if (store == _store.value || _cardOpen.value) return
-        stabilizer = DetectionStabilizer()
         _detected.value = null
         _lastScan.value = null
         _sessionCount.value = 0
@@ -179,7 +170,6 @@ class PriceScannerViewModel(
                 recordScanSafely(target, title, price)
                 _saveError.value = null
                 _sessionCount.value = _sessionCount.value + 1
-                stabilizer.disarm()
                 _detected.value = null
                 _cardOpen.value = false
                 _lastScan.value = null
@@ -191,16 +181,6 @@ class PriceScannerViewModel(
                 _saveError.value = "Produsul nu a putut fi salvat. Încearcă din nou."
             }
         }
-    }
-
-    /**
-     * Confirmă direct prețul și denumirea detectate, exact cum apar pe etichetă (cantitate 1),
-     * fără să mai deschidă cardul de confirmare. Nu face nimic dacă nu există o denumire.
-     */
-    fun confirmDetected(onDone: () -> Unit) {
-        val stable = _detected.value ?: return
-        val title = stable.title?.trim()?.takeIf { it.isNotEmpty() } ?: return
-        confirm(title, stable.price, quantity = 1, onDone = onDone)
     }
 
     /**

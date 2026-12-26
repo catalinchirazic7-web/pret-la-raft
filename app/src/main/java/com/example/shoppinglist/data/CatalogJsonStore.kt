@@ -33,7 +33,7 @@ class CatalogJsonStore(private val context: Context) {
     /** Salvează atomic o copie descărcată, astfel încât o citire să nu vadă un fișier pe jumătate scris. */
     fun saveCachedJson(json: String) {
         cacheDir.mkdirs()
-        val temporary = File(cacheDir, "$ASSET_NAME.tmp")
+        val temporary = File.createTempFile("catalog", ".tmp", cacheDir)
         temporary.writeText(json, Charsets.UTF_8)
         Files.move(
             temporary.toPath(),

@@ -37,6 +37,7 @@ class ShoppingRepository(
         priceObservationDao.insert(
             PriceObservation(
                 titleKey = priceTitleKey(title),
+                title = title,
                 targetStore = store,
                 price = price,
                 scannedAt = System.currentTimeMillis(),

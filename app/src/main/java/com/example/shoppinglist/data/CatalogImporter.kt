@@ -40,6 +40,10 @@ class CatalogImporter(
                     catalogDao.deleteExpired(nowMillis)
                     val current = catalogDao.snapshot()
                     val offers = mergeEditions(current, bundled, downloaded)
+                    database.priceObservationDao().archive(offers.filter { it.validFrom <= nowMillis }.map {
+                        FlyerPrice(it.storeName.toTargetStore(), it.title, it.price,
+                            it.validFrom.takeIf { date -> date > 0 } ?: nowMillis, it.validUntil)
+                    })
                     val existing = current.associateBy { it.copy(id = 0) }
                     val additions = offers.filterNot(existing::containsKey)
                     val removed = current.filter { it.copy(id = 0) !in offers }

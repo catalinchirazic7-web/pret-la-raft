@@ -15,6 +15,7 @@ data class PriceObservation(
     val price: Double,
     /** Momentul scanării, în milisecunde epoch. */
     val scannedAt: Long,
+    val title: String? = null,
 )
 
 /** Cheia de comparare a denumirilor: litere mici, fără diacritice și fără semne de punctuație. */

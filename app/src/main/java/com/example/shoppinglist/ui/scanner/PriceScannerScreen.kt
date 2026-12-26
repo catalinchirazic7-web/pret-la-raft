@@ -98,6 +98,8 @@ import com.example.shoppinglist.data.ShoppingItem
 import com.example.shoppinglist.data.TargetStore
 import com.example.shoppinglist.data.lineTotal
 import com.example.shoppinglist.ocr.PriceTagAnalyzer
+import com.example.shoppinglist.ocr.ScanFrame
+import com.example.shoppinglist.ocr.ScanRequest
 import com.example.shoppinglist.ocr.ScanResult
 import com.example.shoppinglist.ocr.StablePrice
 import com.example.shoppinglist.ocr.StoreHint
@@ -118,9 +120,6 @@ private const val SAVED_FLASH_MS = 1_200L
 
 /** Nivelurile de zoom oferite pentru citirea prețului de la distanță. */
 private val ZOOM_PRESETS = listOf(1f, 2f, 5f)
-
-/** Marginea de sus a cadrului, ca fracțiune din înălțimea ecranului (sub butoanele de zoom). */
-private const val FRAME_TOP_MARGIN = 0.13f
 
 /** Denumirea salvată când utilizatorul nu scrie una în card. */
 private const val DEFAULT_PRODUCT_TITLE = "Produs fără denumire"
@@ -189,14 +188,35 @@ fun PriceScannerScreen(
         bound.cameraControl.setZoomRatio(zoomRatio.coerceIn(minRatio, maxRatio))
     }
 
-    BackHandler(onBack = onClose)
+    var shot by remember { mutableStateOf<ScanRequest?>(null) }
+    var failure by remember { mutableStateOf<String?>(null) }
+    var frame by remember { mutableStateOf(ScanFrame(0, 0, 0)) }
+    LaunchedEffect(shot) {
+        val pending = shot ?: return@LaunchedEffect
+        delay(4000)
+        if (shot === pending) {
+            shot = null
+            failure = "Citirea a expirat. Încearcă din nou."
+        }
+    }
 
-    Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
+    BackHandler(onBack = if (cardOpen) viewModel::rescan else onClose)
+
+    Box(modifier = Modifier.fillMaxSize().onSizeChanged { frame = ScanFrame(it.width, it.height, 0) }.background(Color.Black)) {
         if (hasPermission) {
             CameraPreview(
                 modifier = Modifier.fillMaxSize(),
-                activeStore = if (cardOpen) null else if (store == TargetStore.PENNY) StoreHint.PENNY else StoreHint.LIDL,
-                onFrameResult = viewModel::onFrameResult,
+                request = shot,
+                onFrameResult = { pending, result ->
+                    if (shot === pending) {
+                        shot = null
+                        if (result.price == null) {
+                            failure = "Preț necitit. Apropie eticheta și încearcă din nou."
+                        } else {
+                            viewModel.onFrameResult(result)
+                        }
+                    }
+                },
                 onCameraBound = { bound ->
                     camera = bound
                     cameraError = null
@@ -245,17 +265,27 @@ fun PriceScannerScreen(
                 item = item,
                 catalogPrice = catalogPrice,
                 detected = detected,
-                cameraError = cameraError,
+                cameraError = cameraError ?: failure,
                 saveError = saveError,
                 onOpenCard = viewModel::openCard,
-                onConfirmDetected = { viewModel.confirmDetected(onDone = onClose) },
+                scanning = shot != null,
+                ready = camera != null && frame.height > 0 && !cardOpen,
+                onScan = {
+                    if (shot == null) {
+                        failure = null
+                        shot = ScanRequest(
+                            if (store == TargetStore.PENNY) StoreHint.PENNY else StoreHint.LIDL,
+                            frame.copy(panel = bottomPanelPx),
+                        )
+                    }
+                },
             )
             LiveCartBar(
                 sessionCount = sessionCount,
                 store = store,
                 total = cartTotal,
                 recent = recentCart,
-                onSelectStore = viewModel::selectStore,
+                onSelectStore = { if (shot == null) viewModel.selectStore(it) },
                 onGoToList = onClose,
             )
         }
@@ -287,7 +317,7 @@ fun PriceScannerScreen(
             ) {
                 key(cardId) {
                     ConfirmationCard(
-                        initialTitle = detected?.title.orEmpty(),
+                        initialTitle = item?.title ?: detected?.title.orEmpty(),
                         initialPrice = detected?.price?.let { String.format(Locale.US, "%.2f", it) }.orEmpty(),
                         reference = catalogMatch,
                         lastScan = lastScan,
@@ -333,14 +363,14 @@ private fun ZoomChips(
 @Composable
 private fun CameraPreview(
     modifier: Modifier,
-    activeStore: StoreHint?,
-    onFrameResult: (ScanResult) -> Unit,
+    request: ScanRequest?,
+    onFrameResult: (ScanRequest, ScanResult) -> Unit,
     onCameraBound: (Camera) -> Unit,
     onCameraError: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val currentStore by rememberUpdatedState(activeStore)
+    val currentRequest by rememberUpdatedState(request)
     val currentOnFrameResult by rememberUpdatedState(onFrameResult)
     val currentOnCameraBound by rememberUpdatedState(onCameraBound)
     val currentOnCameraError by rememberUpdatedState(onCameraError)
@@ -350,7 +380,7 @@ private fun CameraPreview(
 
     DisposableEffect(lifecycleOwner) {
         val analysisExecutor = Executors.newSingleThreadExecutor()
-        val analyzer = PriceTagAnalyzer({ currentStore }) { result -> currentOnFrameResult(result) }
+        val analyzer = PriceTagAnalyzer({ currentRequest }) { shot, result -> currentOnFrameResult(shot, result) }
         val providerFuture = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
         var disposed = false
@@ -397,14 +427,9 @@ private fun ScannerOverlay(modifier: Modifier, bottomInsetPx: Float) {
     Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         drawRect(Pine.copy(alpha = 0.65f))
         val frameWidth = size.width * 0.8f
-        val frameHeight = size.height * 0.22f
-        // Cadrul stă în zona liberă de deasupra panourilor de jos, centrat în ea,
-        // și sub butoanele de zoom din colțul de sus.
-        val freeHeight = (size.height - bottomInsetPx).coerceAtLeast(frameHeight)
-        val topLeft = Offset(
-            x = (size.width - frameWidth) / 2f,
-            y = ((freeHeight - frameHeight) / 2f).coerceAtLeast(size.height * FRAME_TOP_MARGIN),
-        )
+        val frame = ScanFrame(size.width.toInt(), size.height.toInt(), bottomInsetPx.toInt())
+        val frameHeight = (frame.bottom - frame.top).coerceAtLeast(0f)
+        val topLeft = Offset((size.width - frameWidth) / 2f, frame.top)
         val frameSize = Size(frameWidth, frameHeight)
         val corner = CornerRadius(24.dp.toPx())
         drawRoundRect(
@@ -453,10 +478,11 @@ private fun ScannerPanel(
     cameraError: String?,
     saveError: String?,
     onOpenCard: () -> Unit,
-    onConfirmDetected: () -> Unit,
+    scanning: Boolean,
+    ready: Boolean,
+    onScan: () -> Unit,
 ) {
     val detectedPrice = detected?.price
-    val canConfirmDetected = detected?.title?.isNotBlank() == true
     Surface(
         modifier = Modifier
             .fillMaxWidth()
@@ -473,7 +499,7 @@ private fun ScannerPanel(
                     text = if (price != null) {
                         "Preț raft: ${price.formatLei()}"
                     } else {
-                        "Încadrează prețul"
+                        "Încadrează prețul și denumirea"
                     },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
@@ -518,6 +544,7 @@ private fun ScannerPanel(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(
                     onClick = onOpenCard,
+                    enabled = !scanning,
                     modifier = Modifier
                         .weight(1f)
                         .semantics { contentDescription = "Introducere manuală preț" },
@@ -526,14 +553,14 @@ private fun ScannerPanel(
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
-                    onClick = onConfirmDetected,
-                    enabled = canConfirmDetected,
+                    onClick = onScan,
+                    enabled = ready && !scanning,
                     colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White),
                     modifier = Modifier
                         .weight(1f)
-                        .semantics { contentDescription = "Sunt de acord cu prețul" },
+                        .semantics { contentDescription = "Scanează eticheta" },
                 ) {
-                    Text("Confirmă", maxLines = 1)
+                    Text(if (scanning) "Citesc…" else "Scanează", maxLines = 1)
                 }
             }
         }

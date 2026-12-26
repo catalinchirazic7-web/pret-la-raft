@@ -9,8 +9,8 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
-    entities = [CatalogProduct::class, ShoppingItem::class, PriceObservation::class],
-    version = 4,
+    entities = [CatalogProduct::class, ShoppingItem::class, PriceObservation::class, FlyerPrice::class],
+    version = 5,
     exportSchema = true,
 )
 @TypeConverters(StoreConverters::class)
@@ -50,6 +50,16 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""CREATE TABLE flyer_prices (
+                    store TEXT NOT NULL, title TEXT NOT NULL, price REAL NOT NULL,
+                    fromMillis INTEGER NOT NULL, untilMillis INTEGER NOT NULL,
+                    PRIMARY KEY(store, title, untilMillis, price))""")
+                db.execSQL("ALTER TABLE price_observations ADD COLUMN title TEXT")
+            }
+        }
+
         @Volatile
         private var instance: AppDatabase? = null
 
@@ -60,7 +70,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         private fun buildDatabase(context: Context): AppDatabase =
             Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
     }
 }

@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
+import com.example.shoppinglist.ui.prices.packFrom
 import com.example.shoppinglist.data.CatalogProduct
 import com.example.shoppinglist.ui.common.CardShape
 import com.example.shoppinglist.ui.common.MIN_QUANTITY
@@ -175,8 +176,14 @@ private fun ProductCard(
                 } else "Până la ${product.validUntil.formatValidUntil()}"
                 Text(period, Modifier.weight(1f), style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(product.price.formatLei(), style = MaterialTheme.typography.headlineSmall,
-                    color = MaterialTheme.colorScheme.primary)
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(product.price.formatLei(), style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.primary)
+                    packFrom(product.title)?.let {
+                        Text("${it.rate(product.price).formatLei()}/${it.measure.base}",
+                            style = MaterialTheme.typography.labelMedium)
+                    }
+                }
             }
             if (!upcoming) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

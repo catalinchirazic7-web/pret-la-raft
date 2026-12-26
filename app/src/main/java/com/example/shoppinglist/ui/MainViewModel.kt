@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 
 /** Import local urmat de verificarea în fundal. */
 class MainViewModel(
+    private val app: Context,
     private val sync: CatalogSync,
     private val importer: CatalogImporter,
 ) : ViewModel() {
@@ -58,6 +59,7 @@ class MainViewModel(
                         "Verificat la $time"
                     }
                 }
+                com.example.shoppinglist.data.WeeklyAlerts.check(app)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -77,6 +79,7 @@ class MainViewModel(
                 val appContext = context.applicationContext
                 val store = CatalogJsonStore(appContext)
                 MainViewModel(
+                    app = appContext,
                     sync = CatalogSync(store, BuildConfig.CATALOG_URL),
                     importer = CatalogImporter(appContext, AppDatabase.getInstance(appContext), store),
                 )

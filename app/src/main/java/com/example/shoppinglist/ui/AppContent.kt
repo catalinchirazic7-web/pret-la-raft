@@ -46,6 +46,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.shoppinglist.R
+import androidx.compose.material3.TextButton
+import com.example.shoppinglist.data.WeeklyAlerts
+import com.example.shoppinglist.ui.prices.PriceTools
 import com.example.shoppinglist.data.ShoppingItem
 import com.example.shoppinglist.data.TargetStore
 import com.example.shoppinglist.ui.catalog.CatalogScreen
@@ -128,7 +131,17 @@ private fun MainScaffold(
         factory = CatalogViewModel.factory(context),
     )
     val uiState by shoppingViewModel.uiState.collectAsState()
-    var tab by rememberSaveable { mutableIntStateOf(TAB_LIST) }
+    val intent = androidx.activity.compose.LocalActivity.current?.intent
+    val fromAlert = intent?.action == WeeklyAlerts.OPEN
+    var tab by rememberSaveable { mutableIntStateOf(if (fromAlert) TAB_CATALOG else TAB_LIST) }
+    LaunchedEffect(Unit) {
+        if (fromAlert) {
+            val store = intent?.getStringExtra("store")
+            StoreFilter.entries.find { it.name == store }?.let(shoppingViewModel::onStoreFilterSelected)
+            intent?.action = null
+        }
+    }
+    var tools by rememberSaveable { mutableStateOf(false) }
     var showBudgetDialog by rememberSaveable { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -167,6 +180,7 @@ private fun MainScaffold(
                     }
                 },
                 actions = {
+                    TextButton(onClick = { tools = true }) { Text("Istoric") }
                     if (tab == TAB_LIST && uiState.items.isNotEmpty()) {
                         IconButton(onClick = { shareList(activityContext, uiState.items) }) {
                             Icon(painterResource(R.drawable.ic_share), "Trimite lista")
@@ -241,6 +255,8 @@ private fun MainScaffold(
             )
         }
     }
+
+    if (tools) PriceTools(uiState.storeFilter, close = { tools = false })
 
     if (showBudgetDialog) {
         BudgetDialog(
