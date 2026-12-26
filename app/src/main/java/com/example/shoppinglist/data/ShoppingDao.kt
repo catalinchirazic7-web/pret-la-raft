@@ -48,6 +48,13 @@ interface ShoppingDao {
     fun observeRecentCart(store: TargetStore, limit: Int): Flow<List<ShoppingItem>>
 
     /** Marchează un articol existent ca fiind în coș, cu denumirea și prețul confirmate. */
-    @Query("UPDATE shopping_items SET title = :title, estimatedPrice = :price, quantity = :quantity, isBought = 1 WHERE id = :id")
-    suspend fun updateCartItem(id: Long, title: String, price: Double, quantity: Int): Int
+    @Query(
+        """
+        UPDATE shopping_items SET title = :title, estimatedPrice = :price, quantity = :quantity,
+            catalogProductId = CASE WHEN targetStore = :store THEN catalogProductId ELSE NULL END,
+            targetStore = :store, isBought = 1
+        WHERE id = :id
+        """
+    )
+    suspend fun updateCartItem(store: TargetStore, id: Long, title: String, price: Double, quantity: Int): Int
 }

@@ -1,12 +1,16 @@
 package com.example.shoppinglist.ui.common
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,7 +27,7 @@ fun QuantityPresetRow(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+    Row(modifier = modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         QUANTITY_PRESETS.forEach { preset ->
             FilterChip(
                 selected = selected == preset,
@@ -41,13 +45,13 @@ fun QuantityStepper(
     onChange: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        TextButton(
+    Row(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer, CircleShape), verticalAlignment = Alignment.CenterVertically) {
+        IconButton(
             onClick = { onChange(quantity - 1) },
             enabled = quantity > MIN_QUANTITY,
             modifier = Modifier.semantics { contentDescription = "Scade cantitatea" },
         ) {
-            Text("−")
+            Text("−", style = MaterialTheme.typography.titleLarge)
         }
         Text(
             text = quantity.toString(),
@@ -56,12 +60,12 @@ fun QuantityStepper(
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(min = 28.dp),
         )
-        TextButton(
+        IconButton(
             onClick = { onChange(quantity + 1) },
             enabled = quantity < MAX_QUANTITY,
             modifier = Modifier.semantics { contentDescription = "Crește cantitatea" },
         ) {
-            Text("+")
+            Text("+", style = MaterialTheme.typography.titleLarge)
         }
     }
 }

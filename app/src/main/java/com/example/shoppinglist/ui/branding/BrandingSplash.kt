@@ -34,8 +34,8 @@ import kotlinx.coroutines.delay
 /** Afișează progresul doar dacă importul depășește acest interval. */
 const val PROGRESS_DELAY_MS = 400L
 
-private val LidlBlue = Color(0xFF0050AA)
-private val PennyRed = Color(0xFFCC0000)
+private val BrandGreen = com.example.shoppinglist.ui.theme.Jade
+private val BrandAccent = com.example.shoppinglist.ui.theme.Lime
 
 /** Ecranul de branding „PrețLaRaft”, afișat cât timp catalogul se importă. */
 @Composable
@@ -64,7 +64,7 @@ fun BrandingSplash(modifier: Modifier = Modifier) {
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = "Oferte Lidl & Penny | Scaner de preț",
+            text = "Lista ta, ofertele și prețurile de la raft",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -75,7 +75,7 @@ fun BrandingSplash(modifier: Modifier = Modifier) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(28.dp),
                     strokeWidth = 3.dp,
-                    color = LidlBlue,
+                    color = BrandGreen,
                 )
             }
         }
@@ -96,19 +96,19 @@ private fun BrandEmblem(modifier: Modifier = Modifier) {
             cornerRadius = corner,
         )
         drawRoundRect(
-            color = LidlBlue,
+            color = BrandGreen,
             topLeft = Offset(w * 0.2f, h * 0.24f),
             size = Size(w * 0.6f, h * 0.2f),
             cornerRadius = CornerRadius(h * 0.1f),
         )
         drawRoundRect(
-            color = PennyRed,
+            color = BrandAccent,
             topLeft = Offset(w * 0.2f, h * 0.56f),
             size = Size(w * 0.42f, h * 0.2f),
             cornerRadius = CornerRadius(h * 0.1f),
         )
         drawCircle(
-            color = PennyRed,
+            color = BrandAccent,
             radius = w * 0.07f,
             center = Offset(w * 0.78f, h * 0.66f),
         )

@@ -44,10 +44,15 @@ object PriceTagSelector {
     /**
      * @param redFraction întoarce fracțiunea de pixeli roșii dintr-un dreptunghi al imaginii.
      */
-    fun select(lines: List<OcrLine>, redFraction: (PixelBox) -> Float): PriceSelection? {
+    fun select(lines: List<OcrLine>, redFraction: (PixelBox) -> Float): PriceSelection? =
+        select(lines, null, redFraction)
+
+    fun select(lines: List<OcrLine>, store: StoreHint?, redFraction: (PixelBox) -> Float): PriceSelection? {
+        val hint = store ?: storeHint(lines)
         val options = lines.flatMap { line ->
-            val red = line.box?.let(redFraction) ?: 0f
-            PriceParser.parse(line.text).map { candidate ->
+            val candidates = PriceParser.parse(line.text)
+            val red = if (candidates.isEmpty() || hint == StoreHint.LIDL) 0f else line.box?.let(redFraction) ?: 0f
+            candidates.map { candidate ->
                 Option(
                     candidate = candidate,
                     line = line,
@@ -57,7 +62,7 @@ object PriceTagSelector {
         }
         if (options.isEmpty()) return null
 
-        val chosen = when (storeHint(lines)) {
+        val chosen = when (hint) {
             StoreHint.LIDL -> options.maxWith(
                 compareBy<Option>({ it.line.heightPx }, { it.candidate.rank }),
             )

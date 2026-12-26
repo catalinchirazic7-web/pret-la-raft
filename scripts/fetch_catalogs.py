@@ -98,8 +98,10 @@ class CatalogEntry:
     category: str
     validUntil: str  # yyyy-MM-dd, ora României
 
-    def dedupe_key(self) -> tuple[str, str, float]:
-        return (self.storeName, self.title.casefold(), self.price)
+    validFrom: str | None = None
+
+    def dedupe_key(self) -> tuple[str, str, float, str]:
+        return (self.storeName, self.title.casefold(), self.price, self.validUntil)
 
 
 @dataclass(frozen=True)
@@ -321,6 +323,7 @@ def penny_entry(item: dict[str, Any]) -> CatalogEntry | None:
         price=round(value / 100 / quantity, 2),
         category=category,
         validUntil=valid_until,
+        validFrom=price_info.get("validityStart"),
     )
 
 
@@ -389,6 +392,8 @@ def lidl_entry(product: dict[str, Any]) -> CatalogEntry | None:
         price=round(float(price), 2),
         category=LIDL_CATEGORY_LABELS.get(raw_category, raw_category or LIDL_DEFAULT_CATEGORY),
         validUntil=iso_timestamp_to_bucharest_date(end_date),
+        validFrom=datetime.fromtimestamp(product["storeStartDate"], BUCHAREST).date().isoformat()
+        if isinstance(product.get("storeStartDate"), (float, int)) else None,
     )
 
 
@@ -399,11 +404,11 @@ def lidl_entries_from_html(page: str) -> list[CatalogEntry]:
             product = json.loads(html.unescape(match.group(1)))
         except json.JSONDecodeError:
             continue
-        if not isinstance(product, dict) or "productId" not in product:
-            continue
-        entry = lidl_entry(product)
-        if entry is not None:
-            entries.setdefault(product["productId"], entry)
+        for row in iter_nodes(product):
+            if isinstance(row, dict) and "productId" in row:
+                entry = lidl_entry(row)
+                if entry is not None:
+                    entries.setdefault(row["productId"], entry)
     return list(entries.values())
 
 
@@ -428,13 +433,15 @@ PROBES: dict[str, Callable[[requests.Session], StoreProbe]] = {
 def is_valid(entry: CatalogEntry, today: date) -> bool:
     try:
         valid_until = as_date(entry.validUntil)
+        if entry.validFrom and as_date(entry.validFrom) > valid_until:
+            return False
     except ValueError:
         return False
     return bool(entry.title) and 0 < entry.price < MAX_PRICE_RON and valid_until >= today
 
 
 def clean_entries(entries: list[CatalogEntry], today: date) -> list[CatalogEntry]:
-    unique: dict[tuple[str, str, float], CatalogEntry] = {}
+    unique: dict[tuple[str, str, float, str], CatalogEntry] = {}
     dropped = 0
     for entry in entries:
         if not is_valid(entry, today):
@@ -454,6 +461,11 @@ def assemble(
     """Înlocuiește secțiunile magazinelor actualizate; restul rămân cum erau."""
     kept = [entry for entry in previous if entry.storeName not in updated]
     replaced = [entry for store in updated for entry in updated[store]]
+    # La publicarea anticipată, păstrăm ofertele curente până la începutul ediției noi.
+    for store, offers in updated.items():
+        first = min((as_date(e.validFrom) if e.validFrom else today for e in offers), default=today)
+        if first > today:
+            kept.extend(e for e in previous if e.storeName == store and as_date(e.validUntil) < first)
     return clean_entries(kept + replaced, today)
 
 

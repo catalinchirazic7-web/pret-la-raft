@@ -15,8 +15,10 @@ class ShoppingRepository(
 
     fun observeShoppingItems(): Flow<List<ShoppingItem>> = shoppingDao.observeItems()
 
-    fun searchCatalog(query: String): Flow<List<CatalogProduct>> =
-        catalogDao.searchProducts(escapeLike(query.trim()), SUGGESTION_LIMIT)
+    fun searchCatalog(query: String, store: TargetStore?): Flow<List<CatalogProduct>> =
+        catalogDao.searchProducts(escapeLike(query.trim()), SUGGESTION_LIMIT, store?.name, System.currentTimeMillis())
+
+    fun observeEditions() = catalogDao.observeEditions()
 
     /**
      * Ofertele valabile „acum”. Momentul se reactualizează periodic, astfel încât o ofertă
@@ -87,8 +89,8 @@ class ShoppingRepository(
         )
 
     /** Marchează în coș un articol existent, cu denumirea, prețul unitar și cantitatea confirmate. */
-    suspend fun markInCart(id: Long, title: String, price: Double, quantity: Int) {
-        shoppingDao.updateCartItem(id, title, price, quantity)
+    suspend fun markInCart(store: TargetStore, id: Long, title: String, price: Double, quantity: Int) {
+        check(shoppingDao.updateCartItem(store, id, title, price, quantity) == 1)
     }
 
     private fun escapeLike(value: String): String =

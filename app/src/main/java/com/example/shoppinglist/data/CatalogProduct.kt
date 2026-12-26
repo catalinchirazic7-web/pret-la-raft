@@ -12,4 +12,5 @@ data class CatalogProduct(
     val category: String,
     /** Data de valabilitate a ofertei, în milisecunde (epoch UTC). */
     val validUntil: Long,
+    @androidx.room.ColumnInfo(defaultValue = "0") val validFrom: Long = 0,
 )

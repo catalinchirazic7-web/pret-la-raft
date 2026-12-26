@@ -2,6 +2,8 @@ name: Actualizare cataloage
 
 on:
   schedule:
+    # Recuperare după publicări întârziate sau sărbători
+    - cron: "17 5 * * *"
     # Penny: marți, 18:00 UTC (rulare principală) și 22:00 UTC (reîncercare)
     - cron: "0 18 * * 2"
     - cron: "0 22 * * 2"
@@ -21,6 +23,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: catalogs-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   update-catalogs:
@@ -64,6 +70,7 @@ jobs:
           set +e
           python scripts/fetch_catalogs.py --store "$STORE"
           code=$?
+          if [ "$code" -eq 2 ]; then echo "::warning::Extragere incompletă pentru $STORE"; fi
           # 0 = verificat (actualizat sau nepublicat încă); 2 = un magazin a eșuat, datele lui au fost păstrate.
           # Orice alt cod oprește jobul.
           if [ "$code" -ne 0 ] && [ "$code" -ne 2 ]; then

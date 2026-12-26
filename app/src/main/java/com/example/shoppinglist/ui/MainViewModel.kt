@@ -20,12 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/**
- * La pornire: încearcă să descarce catalogul actualizat, apoi îl importă în Room.
- * Dacă descărcarea eșuează, se folosește copia locală sau fișierul din assets.
- * [isAppReady] devine true când pornirea s-a încheiat, indiferent de rezultat,
- * ca aplicația să nu rămână blocată pe ecranul de start.
- */
+/** Import local urmat de verificarea în fundal. */
 class MainViewModel(
     private val sync: CatalogSync,
     private val importer: CatalogImporter,
@@ -34,23 +29,42 @@ class MainViewModel(
     private val _isAppReady = MutableStateFlow(false)
     val isAppReady: StateFlow<Boolean> = _isAppReady.asStateFlow()
 
+    private val status = MutableStateFlow("Catalog local")
+    val syncStatus = status.asStateFlow()
+    private var lastCheck = 0L
+    private var updating = false
+
     init {
         viewModelScope.launch {
+            importer.importIfNeeded()
+            _isAppReady.value = true
+            refresh()
+        }
+    }
+
+    fun refresh(force: Boolean = false) {
+        if (updating || !_isAppReady.value) return
+        if (!force && System.currentTimeMillis() - lastCheck < 30 * 60_000L) return
+        updating = true
+        viewModelScope.launch {
+            status.value = "Verific ofertele…"
             try {
-                when (val syncResult = sync.refresh()) {
-                    is CatalogSyncResult.Failed -> Log.w(TAG, syncResult.reason)
-                    CatalogSyncResult.NotConfigured, CatalogSyncResult.Updated -> Unit
-                }
-                when (val importResult = importer.importIfNeeded()) {
-                    is CatalogImportResult.Failed -> Log.w(TAG, importResult.reason)
-                    CatalogImportResult.AlreadyActive, is CatalogImportResult.Imported -> Unit
+                status.value = when {
+                    sync.refresh() !is CatalogSyncResult.Updated -> "Offline · catalog local"
+                    importer.importIfNeeded() is CatalogImportResult.Failed -> "Import nereușit"
+                    else -> {
+                        lastCheck = System.currentTimeMillis()
+                        val time = java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                        "Verificat la $time"
+                    }
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                Log.e(TAG, "Pornirea a eșuat", e)
+                Log.w(TAG, "Actualizare nereușită", e)
+                status.value = "Catalog local"
             } finally {
-                _isAppReady.value = true
+                updating = false
             }
         }
     }

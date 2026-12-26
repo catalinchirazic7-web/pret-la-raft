@@ -40,6 +40,8 @@ class CatalogSync(
         } catch (e: IOException) {
             Log.w(TAG, "Descărcarea catalogului a eșuat, rămân datele locale", e)
             CatalogSyncResult.Failed("Nu s-a putut descărca catalogul.")
+        } catch (e: java.time.DateTimeException) {
+            CatalogSyncResult.Failed("Data ofertei este invalidă.")
         } catch (e: JSONException) {
             Log.w(TAG, "Catalogul descărcat are un format invalid", e)
             CatalogSyncResult.Failed("Catalogul descărcat este invalid.")
@@ -64,6 +66,15 @@ class CatalogSync(
     /** Un catalog gol sau care nu este un array JSON nu înlocuiește datele existente. */
     private fun validate(json: String) {
         val array = JSONArray(json)
+        for (index in 0 until array.length()) {
+            val row = array.getJSONObject(index)
+            val end = java.time.LocalDate.parse(row.getString("validUntil"))
+            val start = row.optString("validFrom").takeUnless { it.isBlank() || it == "null" }
+            if (start != null && java.time.LocalDate.parse(start) > end ||
+                row.getString("title").isBlank() || row.getDouble("price") !in 0.01..100000.0 ||
+                CatalogStore.entries.none { it.displayName == row.getString("storeName") }
+            ) throw JSONException("Ofertă invalidă")
+        }
         if (array.length() == 0) throw JSONException("Catalog gol")
     }
 

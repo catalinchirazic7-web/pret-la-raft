@@ -2,9 +2,7 @@ package com.example.shoppinglist.data
 
 import android.content.Context
 import android.util.Log
-import androidx.core.content.edit
 import androidx.room.withTransaction
-import java.security.MessageDigest
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeParseException
@@ -15,20 +13,12 @@ import org.json.JSONArray
 import org.json.JSONException
 
 sealed interface CatalogImportResult {
-    /** Catalogul din tabelă este cel curent și conține oferte valabile; nu s-a importat nimic. */
     data object AlreadyActive : CatalogImportResult
     data class Imported(val count: Int, val skipped: Int) : CatalogImportResult
     data class Failed(val reason: String) : CatalogImportResult
 }
 
-/**
- * Importă catalogul JSON (copia descărcată sau cel din assets) în tabela `catalog_products`.
- *
- * Reimportă când:
- *  - conținutul JSON s-a schimbat față de ultimul import (amprentă SHA-256), sau
- *  - tabela nu mai are oferte valabile.
- * Ofertele expirate se șterg la fiecare pornire.
- */
+/** Sincronizează ofertele fără a schimba identificatorii produselor păstrate. */
 class CatalogImporter(
     private val context: Context,
     private val database: AppDatabase,
@@ -39,24 +29,25 @@ class CatalogImporter(
         withContext(Dispatchers.IO) {
             val catalogDao = database.catalogDao()
             try {
-                val json = loadJson()
-                val parsed = parse(json, nowMillis)
-                val version = sha256(json)
-                val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-
-                catalogDao.deleteExpired(nowMillis)
-                val sameVersion = prefs.getString(KEY_VERSION, null) == version
-                if (sameVersion && catalogDao.countActiveProducts(nowMillis) > 0) {
-                    return@withContext CatalogImportResult.AlreadyActive
+                val bundled = parse(store.readAssetJson(), nowMillis).products
+                val downloaded = try {
+                    store.readCachedJson()?.let { parse(it, nowMillis).products }.orEmpty()
+                } catch (e: JSONException) {
+                    Log.w(TAG, "Copie invalidă", e)
+                    emptyList()
                 }
-
                 database.withTransaction {
-                    catalogDao.deleteAll()
-                    catalogDao.insertProducts(parsed.products)
+                    catalogDao.deleteExpired(nowMillis)
+                    val current = catalogDao.snapshot()
+                    val offers = mergeEditions(current, bundled, downloaded)
+                    val existing = current.associateBy { it.copy(id = 0) }
+                    val additions = offers.filterNot(existing::containsKey)
+                    val removed = current.filter { it.copy(id = 0) !in offers }
+                    removed.forEach { catalogDao.removeOffer(it.id) }
+                    if (additions.isNotEmpty()) catalogDao.insertProducts(additions)
+                    if (removed.isEmpty() && additions.isEmpty()) CatalogImportResult.AlreadyActive
+                    else CatalogImportResult.Imported(additions.size, 0)
                 }
-                prefs.edit { putString(KEY_VERSION, version) }
-                Log.i(TAG, "Importate ${parsed.products.size} produse (${parsed.skipped} ignorate)")
-                CatalogImportResult.Imported(parsed.products.size, parsed.skipped)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: JSONException) {
@@ -67,18 +58,6 @@ class CatalogImporter(
                 CatalogImportResult.Failed("Importul catalogului a eșuat.")
             }
         }
-
-    /** Copia descărcată are prioritate; dacă nu se poate parsa, se folosește fișierul din assets. */
-    private fun loadJson(): String {
-        val cached = store.readCachedJson() ?: return store.readAssetJson()
-        return try {
-            parse(cached, System.currentTimeMillis())
-            cached
-        } catch (e: JSONException) {
-            Log.w(TAG, "Copia descărcată este invalidă; folosesc catalogul din assets", e)
-            store.readAssetJson()
-        }
-    }
 
     private data class ParsedCatalog(val products: List<CatalogProduct>, val skipped: Int)
 
@@ -99,7 +78,11 @@ class CatalogImporter(
                 skipped++
                 continue
             }
+            val start = item.optString("validFrom").takeUnless { it.isBlank() || it == "null" }
+                ?.let { LocalDate.parse(it).atStartOfDay(BUCHAREST).toInstant().toEpochMilli() } ?: 0L
+            if (start > validUntil) throw JSONException("Interval invalid")
             products += CatalogProduct(
+                validFrom = start,
                 storeName = storeName,
                 title = item.getString("title"),
                 price = item.getDouble("price"),
@@ -125,16 +108,20 @@ class CatalogImporter(
             null
         }
 
-    private fun sha256(text: String): String =
-        MessageDigest.getInstance("SHA-256")
-            .digest(text.toByteArray(Charsets.UTF_8))
-            .joinToString(separator = "") { "%02x".format(it) }
-
     private companion object {
         const val TAG = "CatalogImporter"
-        const val PREFS_NAME = "catalog_import"
-        const val KEY_VERSION = "imported_version"
         const val DEFAULT_CATEGORY = "Generale"
         val BUCHAREST: ZoneId = ZoneId.of("Europe/Bucharest")
     }
 }
+
+internal fun mergeEditions(vararg sources: List<CatalogProduct>): Set<CatalogProduct> =
+    CatalogStore.entries.flatMap { store ->
+        val editions = sources.map { source -> source.filter { it.storeName == store } }
+        val newest = editions.asReversed().maxWith(
+            compareBy<List<CatalogProduct>> { rows -> rows.maxOfOrNull { it.validUntil } ?: 0L }
+                .thenBy { rows -> rows.any { it.validFrom > 0 } },
+        )
+        val starts = newest.minOfOrNull { it.validFrom } ?: 0L
+        newest + editions.flatten().filter { it.validUntil < starts }
+    }.map { it.copy(id = 0) }.toSet()

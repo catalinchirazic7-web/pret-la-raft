@@ -6,8 +6,9 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.data.CatalogStore
 import com.example.shoppinglist.data.TargetStore
 
-val AppBackground = Color(0xFFF7F8FA)
-val CardShape = RoundedCornerShape(16.dp)
+val AppBackground: Color
+    @androidx.compose.runtime.Composable get() = androidx.compose.material3.MaterialTheme.colorScheme.background
+val CardShape = RoundedCornerShape(20.dp)
 
 private val LidlBadge = Color(0xFF0050AA)
 private val PennyBadge = Color(0xFFCC0000)
@@ -18,7 +19,7 @@ fun CatalogStore.badgeColor(): Color = when (this) {
 }
 
 /** Culoarea pentru acțiunile de confirmare („sunt de acord”, „salvat”). */
-val SuccessGreen = Color(0xFF2E7D32)
+val SuccessGreen = com.example.shoppinglist.ui.theme.Jade
 
 private val GeneralBadge = Color(0xFF6B7280)
 

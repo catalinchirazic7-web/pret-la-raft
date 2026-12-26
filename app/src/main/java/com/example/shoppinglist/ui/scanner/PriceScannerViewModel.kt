@@ -46,7 +46,7 @@ class PriceScannerViewModel(
     initialStore: TargetStore,
 ) : ViewModel() {
 
-    private val stabilizer = DetectionStabilizer()
+    private var stabilizer = DetectionStabilizer()
 
     private val _detected = MutableStateFlow<StablePrice?>(null)
     /** Ultimul preț stabil citit de pe etichetă (preț și denumire). */
@@ -144,7 +144,20 @@ class PriceScannerViewModel(
         _lastScan.value = null
     }
 
+    fun endSession(initialStore: TargetStore) {
+        rescan()
+        selectStore(initialStore)
+        stabilizer = DetectionStabilizer()
+        _sessionCount.value = 0
+    }
+
     fun selectStore(store: TargetStore) {
+        if (store == _store.value || _cardOpen.value) return
+        stabilizer = DetectionStabilizer()
+        _detected.value = null
+        _lastScan.value = null
+        _sessionCount.value = 0
+        _catalogPrice.value = null
         _store.value = store
     }
 
@@ -159,7 +172,7 @@ class PriceScannerViewModel(
         viewModelScope.launch {
             try {
                 if (id != null) {
-                    repository.markInCart(id, title, price, quantity)
+                    repository.markInCart(target, id, title, price, quantity)
                 } else {
                     repository.addToCart(target, title, price, quantity)
                 }

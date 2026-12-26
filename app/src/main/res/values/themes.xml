@@ -5,7 +5,7 @@
 
     <!-- Tema de pornire: afișată de sistem până când MainActivity eliberează splash-ul. -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#F7F8FA</item>
+        <item name="windowSplashScreenBackground">#F3F6F1</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground_logo</item>
         <item name="postSplashScreenTheme">@style/Theme.ShoppingList</item>
     </style>

@@ -23,6 +23,7 @@ object PriceParser {
     private val LEI_SPLIT = Regex("""(?<![\d.,/])(\d{1,4})\s*lei\s*(\d{2})(?!\d)""", RegexOption.IGNORE_CASE)
 
     /** "12,49", "12.49", opțional urmat de "lei" */
+    private val SPACED_DECIMAL = Regex("""(\d)\s*([.,])\s*(\d{2})(?!\d)""")
     private val DECIMAL = Regex(
         """(?<![\d.,/])(\d{1,4})[.,](\d{2})(?!\d)(?:\s*(lei|ron)\b)?""",
         RegexOption.IGNORE_CASE,
@@ -56,6 +57,7 @@ object PriceParser {
     )
 
     fun parse(raw: String): List<PriceCandidate> {
+        if (raw.none { it.isDigit() }) return emptyList()
         val text = sanitize(raw)
         val candidates = mutableListOf<PriceCandidate>()
 
@@ -79,7 +81,7 @@ object PriceParser {
     }
 
     private fun sanitize(raw: String): String {
-        var text = raw
+        var text = raw.replace(SPACED_DECIMAL, "$1$2$3")
         text = FULL_DATE.replace(text, " ")
         text = DATE_NEAR_WORDS.replace(text, " ")
         text = UNIT_PRICE.replace(text, " ")

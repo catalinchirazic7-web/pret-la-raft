@@ -85,6 +85,17 @@ class AssemblyTest(unittest.TestCase):
         self.assertEqual({("Penny", "Nou P"), ("Lidl", "Lidl păstrat")}, titles)
 
 
+class WeeklyOffersTest(unittest.TestCase):
+    def test_early_publication_keeps_active_prices(self):
+        current = entry("Lidl", "Lapte", "2026-10-28")
+        future = CatalogEntry("Lidl", "Lapte", 5.0, "Lactate", "2026-11-04", "2026-10-29")
+        self.assertEqual([current, future], fc.assemble([current], {"Lidl": [future]}, TODAY))
+
+    def test_invalid_interval_is_ignored(self):
+        offer = CatalogEntry("Penny", "Lapte", 5.0, "Lactate", "2026-10-28", "2026-10-29")
+        self.assertFalse(fc.is_valid(offer, TODAY))
+
+
 class RunStoreTest(unittest.TestCase):
 
     def _run(self, store: str, found: date, previous: list[CatalogEntry]):

@@ -1,31 +1,35 @@
 package com.example.shoppinglist.ui
 
+import android.content.Context
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.LaunchedEffect
-import android.content.Context
-import android.content.Intent
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FabPosition
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -50,10 +55,12 @@ import com.example.shoppinglist.ui.scanner.PriceScannerScreen
 import com.example.shoppinglist.ui.scanner.PriceScannerViewModel
 import com.example.shoppinglist.ui.shoppinglist.BudgetDialog
 import com.example.shoppinglist.ui.shoppinglist.ShoppingListContent
-import com.example.shoppinglist.ui.shoppinglist.StoreFilter
 import com.example.shoppinglist.ui.shoppinglist.ShoppingListViewModel
 import com.example.shoppinglist.ui.shoppinglist.ShoppingTotalBar
+import com.example.shoppinglist.ui.shoppinglist.StoreFilter
 import com.example.shoppinglist.ui.shoppinglist.buildShareText
+import com.example.shoppinglist.ui.theme.Lime
+import com.example.shoppinglist.ui.theme.Pine
 import kotlinx.coroutines.launch
 
 private const val TAB_LIST = 0
@@ -80,6 +87,7 @@ fun AppContent() {
         PriceScannerScreen(
             viewModel = scannerViewModel,
             onClose = {
+                scannerViewModel.endSession(initialStore)
                 showScanner = false
                 scanItemId = null
             },
@@ -114,6 +122,8 @@ private fun MainScaffold(
     val shoppingViewModel: ShoppingListViewModel = viewModel(
         factory = ShoppingListViewModel.factory(context),
     )
+    val main: MainViewModel = viewModel(factory = MainViewModel.factory(context))
+    val syncStatus by main.syncStatus.collectAsState()
     val catalogViewModel: CatalogViewModel = viewModel(
         factory = CatalogViewModel.factory(context),
     )
@@ -147,19 +157,19 @@ private fun MainScaffold(
                         Image(
                             painter = painterResource(R.drawable.logo_pliant),
                             contentDescription = null,
-                            modifier = Modifier.size(36.dp),
+                            modifier = Modifier.size(40.dp).clip(CircleShape),
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
-                            text = if (tab == TAB_LIST) "PrețLaRaft · Lista mea" else "PrețLaRaft · Oferte",
+                            text = "PrețLaRaft",
                             style = MaterialTheme.typography.titleLarge,
                         )
                     }
                 },
                 actions = {
                     if (tab == TAB_LIST && uiState.items.isNotEmpty()) {
-                        TextButton(onClick = { shareList(activityContext, uiState.items) }) {
-                            Text("Trimite")
+                        IconButton(onClick = { shareList(activityContext, uiState.items) }) {
+                            Icon(painterResource(R.drawable.ic_share), "Trimite lista")
                         }
                     }
                 },
@@ -178,30 +188,33 @@ private fun MainScaffold(
                         onEditBudget = { showBudgetDialog = true },
                     )
                 }
-                NavigationBar {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                     NavigationBarItem(
                         selected = tab == TAB_LIST,
                         onClick = { tab = TAB_LIST },
-                        icon = { Text("🛒") },
+                        icon = { Icon(painterResource(R.drawable.ic_bag), null) },
                         label = { Text("Lista mea") },
                     )
+                    Button(
+                        onClick = { onScanShelf(uiState.storeFilter) },
+                        modifier = Modifier.height(54.dp),
+                        shape = MaterialTheme.shapes.medium,
+                        contentPadding = PaddingValues(horizontal = 16.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Pine, contentColor = Lime),
+                    ) {
+                        Icon(painterResource(R.drawable.ic_scan), "Scanează la raft")
+                        Spacer(Modifier.width(8.dp))
+                        Text("Scaner")
+                    }
                     NavigationBarItem(
                         selected = tab == TAB_CATALOG,
                         onClick = { tab = TAB_CATALOG },
-                        icon = { Text("🏷️") },
-                        label = { Text("Oferte & Cataloage") },
+                        icon = { Icon(painterResource(R.drawable.ic_tag), null) },
+                        label = { Text("Oferte") },
                     )
                 }
             }
         },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { onScanShelf(uiState.storeFilter) },
-                text = { Text("📷 Scanează la raft") },
-                icon = {},
-            )
-        },
-        floatingActionButtonPosition = FabPosition.Center,
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         when (tab) {
@@ -213,6 +226,10 @@ private fun MainScaffold(
             )
             else -> CatalogScreen(
                 viewModel = catalogViewModel,
+                storeFilter = uiState.storeFilter,
+                onStore = shoppingViewModel::onStoreFilterSelected,
+                syncStatus = syncStatus,
+                refresh = main::refresh,
                 onAddToList = { product, quantity ->
                     shoppingViewModel.addProductToList(product, quantity)
                     val quantityLabel = if (quantity > 1) " ×$quantity" else ""

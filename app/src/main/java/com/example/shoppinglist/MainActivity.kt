@@ -18,6 +18,11 @@ class MainActivity : ComponentActivity() {
 
     private val mainViewModel: MainViewModel by viewModels { MainViewModel.factory(applicationContext) }
 
+    override fun onResume() {
+        super.onResume()
+        mainViewModel.refresh()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // Splash-ul de sistem este cel implicit; brandingul Compose preia imediat după el.
         installSplashScreen()

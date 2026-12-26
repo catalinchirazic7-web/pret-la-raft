@@ -15,6 +15,7 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
  * Apelat pe executorul de analiză al CameraX.
  */
 class PriceTagAnalyzer(
+    private val activeStore: () -> StoreHint?,
     private val onResult: (ScanResult) -> Unit,
 ) : ImageAnalysis.Analyzer {
 
@@ -22,41 +23,39 @@ class PriceTagAnalyzer(
 
     @ExperimentalGetImage
     override fun analyze(imageProxy: ImageProxy) {
-        val mediaImage = imageProxy.image
-        if (mediaImage == null) {
+        val store = activeStore()
+        if (store == null || imageProxy.image == null) {
             imageProxy.close()
             return
         }
-        val rotation = imageProxy.imageInfo.rotationDegrees
-        val input = InputImage.fromMediaImage(mediaImage, rotation)
-
-        // Harta de roșu se calculează acum, cât planurile YUV sunt sigur valide.
-        val grid = try {
-            RednessGrid.from(imageProxy)
-        } catch (e: Exception) {
-            Log.w(TAG, "Harta de roșu nu a putut fi calculată", e)
-            null
-        }
-
-        val task = try {
-            recognizer.process(input)
-        } catch (e: Exception) {
-            Log.e(TAG, "OCR nu a putut porni", e)
-            imageProxy.close()
-            return
-        }
-
-        // Cadrul se eliberează doar după ce ML Kit termină de citit bufferul.
-        // Listener-ul de finalizare rulează și la succes, și la eșec.
-        task
-            .addOnSuccessListener { text ->
-                val lines = text.toOcrLines()
-                val selection = PriceTagSelector.select(lines) { box -> grid?.redFraction(box) ?: 0f }
-                val title = selection?.let { TitleExtractor.extract(lines, it.line) }
-                onResult(ScanResult(price = selection?.candidate, title = title))
+        try {
+            val input = InputImage.fromMediaImage(requireNotNull(imageProxy.image), imageProxy.imageInfo.rotationDegrees)
+            val grid = if (store == StoreHint.PENNY) {
+                try {
+                    RednessGrid.from(imageProxy)
+                } catch (e: Exception) {
+                    Log.w(TAG, "Analiză fără culoare", e)
+                    null
+                }
+            } else null
+            recognizer.process(input).addOnCompleteListener { task ->
+                try {
+                    if (task.isSuccessful && activeStore() == store) {
+                        val lines = task.result.toOcrLines()
+                        val selection = PriceTagSelector.select(lines, store) { grid?.redFraction(it) ?: 0f }
+                        val title = selection?.let { TitleExtractor.extract(lines, it.line) }
+                        onResult(ScanResult(price = selection?.candidate, title = title))
+                    } else if (!task.isSuccessful) {
+                        Log.w(TAG, "Eroare OCR", task.exception)
+                    }
+                } finally {
+                    imageProxy.close()
+                }
             }
-            .addOnFailureListener { e -> Log.w(TAG, "OCR a eșuat pe un cadru", e) }
-            .addOnCompleteListener { imageProxy.close() }
+        } catch (e: Exception) {
+            imageProxy.close()
+            Log.e(TAG, "OCR nu a putut porni", e)
+        }
     }
 
     fun close() {

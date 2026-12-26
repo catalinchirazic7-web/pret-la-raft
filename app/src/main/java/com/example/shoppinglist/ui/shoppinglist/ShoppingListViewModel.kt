@@ -79,8 +79,9 @@ class ShoppingListViewModel(
     private val suggestions: Flow<List<CatalogProduct>> = query
         .debounce(SEARCH_DEBOUNCE_MS)
         .distinctUntilChanged()
-        .flatMapLatest { text ->
-            if (text.isBlank()) flowOf(emptyList()) else repository.searchCatalog(text)
+        .combine(storeFilter) { text, filter -> text to filter }
+        .flatMapLatest { (text, filter) ->
+            if (text.isBlank()) flowOf(emptyList()) else repository.searchCatalog(text, filter.targetStore)
         }
 
     private val filterAndPrices = combine(storeFilter, showPrices, budget) { selected, prices, limit ->
@@ -207,7 +208,7 @@ class ShoppingListViewModel(
 
     private fun addFreeText(title: String) {
         launchSafely {
-            repository.addItem(ShoppingItem(title = title))
+            repository.addItem(ShoppingItem(title = title, targetStore = storeFilter.value.targetStore ?: com.example.shoppinglist.data.TargetStore.GENERAL))
             query.value = ""
         }
     }

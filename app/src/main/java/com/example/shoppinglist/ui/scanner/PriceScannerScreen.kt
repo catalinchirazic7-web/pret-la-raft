@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.util.Log
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
@@ -20,28 +21,31 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -54,6 +58,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -62,9 +68,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -73,18 +76,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.shoppinglist.data.CatalogProduct
 import com.example.shoppinglist.data.PriceObservation
@@ -94,11 +100,15 @@ import com.example.shoppinglist.data.lineTotal
 import com.example.shoppinglist.ocr.PriceTagAnalyzer
 import com.example.shoppinglist.ocr.ScanResult
 import com.example.shoppinglist.ocr.StablePrice
+import com.example.shoppinglist.ocr.StoreHint
 import com.example.shoppinglist.ui.common.QuantityPresetRow
 import com.example.shoppinglist.ui.common.SuccessGreen
+import com.example.shoppinglist.ui.common.badgeColor
 import com.example.shoppinglist.ui.common.formatDate
 import com.example.shoppinglist.ui.common.formatLei
 import com.example.shoppinglist.ui.common.parseQuantity
+import com.example.shoppinglist.ui.theme.Lime
+import com.example.shoppinglist.ui.theme.Pine
 import java.util.Locale
 import java.util.concurrent.Executors
 import kotlinx.coroutines.delay
@@ -120,6 +130,14 @@ fun PriceScannerScreen(
     viewModel: PriceScannerViewModel,
     onClose: () -> Unit,
 ) {
+    val window = LocalActivity.current?.window
+    val view = LocalView.current
+    DisposableEffect(window, view) {
+        val bars = window?.let { WindowCompat.getInsetsController(it, view) }
+        val previous = bars?.isAppearanceLightStatusBars
+        bars?.isAppearanceLightStatusBars = false
+        onDispose { if (previous != null) bars.isAppearanceLightStatusBars = previous }
+    }
     val context = LocalContext.current
     val item by viewModel.item.collectAsState()
     val catalogPrice by viewModel.catalogPrice.collectAsState()
@@ -177,6 +195,7 @@ fun PriceScannerScreen(
         if (hasPermission) {
             CameraPreview(
                 modifier = Modifier.fillMaxSize(),
+                activeStore = if (cardOpen) null else if (store == TargetStore.PENNY) StoreHint.PENNY else StoreHint.LIDL,
                 onFrameResult = viewModel::onFrameResult,
                 onCameraBound = { bound ->
                     camera = bound
@@ -292,7 +311,7 @@ private fun ZoomChips(
 ) {
     Row(
         modifier = modifier
-            .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(24.dp))
+            .background(Pine.copy(alpha = 0.65f), RoundedCornerShape(24.dp))
             .padding(4.dp),
     ) {
         ZOOM_PRESETS.forEach { preset ->
@@ -303,7 +322,7 @@ private fun ZoomChips(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(20.dp))
-                    .background(if (isSelected) Color.White else Color.Transparent)
+                    .background(if (isSelected) Lime else Color.Transparent)
                     .clickable { onSelect(preset) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
             )
@@ -314,12 +333,14 @@ private fun ZoomChips(
 @Composable
 private fun CameraPreview(
     modifier: Modifier,
+    activeStore: StoreHint?,
     onFrameResult: (ScanResult) -> Unit,
     onCameraBound: (Camera) -> Unit,
     onCameraError: (String) -> Unit,
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val currentStore by rememberUpdatedState(activeStore)
     val currentOnFrameResult by rememberUpdatedState(onFrameResult)
     val currentOnCameraBound by rememberUpdatedState(onCameraBound)
     val currentOnCameraError by rememberUpdatedState(onCameraError)
@@ -329,7 +350,7 @@ private fun CameraPreview(
 
     DisposableEffect(lifecycleOwner) {
         val analysisExecutor = Executors.newSingleThreadExecutor()
-        val analyzer = PriceTagAnalyzer { result -> currentOnFrameResult(result) }
+        val analyzer = PriceTagAnalyzer({ currentStore }) { result -> currentOnFrameResult(result) }
         val providerFuture = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
         var disposed = false
@@ -374,7 +395,7 @@ private fun CameraPreview(
 @Composable
 private fun ScannerOverlay(modifier: Modifier, bottomInsetPx: Float) {
     Canvas(modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-        drawRect(Color.Black.copy(alpha = 0.55f))
+        drawRect(Pine.copy(alpha = 0.65f))
         val frameWidth = size.width * 0.8f
         val frameHeight = size.height * 0.22f
         // Cadrul stă în zona liberă de deasupra panourilor de jos, centrat în ea,
@@ -452,7 +473,7 @@ private fun ScannerPanel(
                     text = if (price != null) {
                         "Preț raft: ${price.formatLei()}"
                     } else {
-                        "Îndreaptă camera spre eticheta de preț"
+                        "Încadrează prețul"
                     },
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
@@ -501,18 +522,18 @@ private fun ScannerPanel(
                         .weight(1f)
                         .semantics { contentDescription = "Introducere manuală preț" },
                 ) {
-                    Text("✏️ Manual", maxLines = 1)
+                    Text("Manual", maxLines = 1)
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 Button(
                     onClick = onConfirmDetected,
                     enabled = canConfirmDetected,
-                    colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen),
+                    colors = ButtonDefaults.buttonColors(containerColor = SuccessGreen, contentColor = Color.White),
                     modifier = Modifier
                         .weight(1f)
                         .semantics { contentDescription = "Sunt de acord cu prețul" },
                 ) {
-                    Text("OK", maxLines = 1)
+                    Text("Confirmă", maxLines = 1)
                 }
             }
         }
@@ -540,30 +561,30 @@ private fun ConfirmationCard(
     val keyboard = LocalSoftwareKeyboardController.current
 
     Surface(
-        modifier = Modifier.fillMaxWidth().padding(24.dp),
-        shape = RoundedCornerShape(20.dp),
-        tonalElevation = 8.dp,
+        modifier = Modifier.fillMaxWidth().imePadding().padding(20.dp),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = MaterialTheme.colorScheme.surface,
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
+            modifier = Modifier.verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text = "Confirmă produsul",
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
             )
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Denumire produs") },
+                label = { Text("Denumire (opțional)") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = priceText,
                 onValueChange = { priceText = it },
-                label = { Text("Preț (lei), ex. 4.25") },
+                label = { Text("Preț în lei") },
                 singleLine = true,
                 isError = priceText.isNotBlank() && price == null,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -657,7 +678,7 @@ private fun LiveCartBar(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Color(0xE6121417),
+        color = Pine.copy(alpha = 0.97f),
         shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     ) {
         Column(
@@ -676,6 +697,10 @@ private fun LiveCartBar(
                 listOf(TargetStore.LIDL, TargetStore.PENNY).forEach { option ->
                     FilterChip(
                         selected = option == store,
+                        colors = FilterChipDefaults.filterChipColors(
+                            containerColor = Pine, labelColor = Color.White,
+                            selectedContainerColor = option.badgeColor(), selectedLabelColor = Color.White,
+                        ),
                         onClick = { onSelectStore(option) },
                         label = { Text(option.displayName) },
                     )
@@ -684,8 +709,8 @@ private fun LiveCartBar(
             }
 
             Text(
-                text = "Total: ${total.formatLei()}",
-                color = Color.White,
+                text = "Total  ${total.formatLei()}",
+                color = Lime,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.ExtraBold,
             )
@@ -709,7 +734,8 @@ private fun LiveCartBar(
                 }
             }
 
-            Button(onClick = onGoToList, modifier = Modifier.fillMaxWidth()) {
+            Button(onClick = onGoToList, modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = Lime, contentColor = Pine)) {
                 Text("Mergi la listă")
             }
         }
