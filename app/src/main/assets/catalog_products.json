@@ -1,10 +1,94 @@
 [
   {
     "storeName": "Lidl",
-    "title": "Acadele bastonașe",
-    "price": 4.99,
+    "title": "Ananas",
+    "price": 7.49,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-31"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Ciuperci Champignon albe",
+    "price": 6.99,
     "category": "Alimente",
-    "validUntil": "2026-12-25"
+    "validUntil": "2026-12-31"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Căpșuni",
+    "price": 9.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-31"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Fursecuri cu răvaș",
+    "price": 7.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Mango",
+    "price": 5.99,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-31"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Piept de pui",
+    "price": 2.89,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Platou Sushi Festiv",
+    "price": 34.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Portocale",
+    "price": 3.49,
+    "category": "Fructe și legume",
+    "validUntil": "2026-12-31"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Prosciutto Cotto cu trufe de vară",
+    "price": 12.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Pâinea Campionilor",
+    "price": 4.49,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Salam cu fistic",
+    "price": 13.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Snack cu zahăr pudră",
+    "price": 13.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
+  },
+  {
+    "storeName": "Lidl",
+    "title": "Somon norvegian afumat, cu fistic",
+    "price": 19.99,
+    "category": "Alimente",
+    "validUntil": "2027-01-03"
   },
   {
     "storeName": "Penny",
